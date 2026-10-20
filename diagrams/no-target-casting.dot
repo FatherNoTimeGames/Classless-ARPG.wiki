@@ -2,13 +2,13 @@ digraph NoTarget {
  graph [rankdir=TB, bgcolor="#f8fafc", pad="0.45", nodesep="0.65", ranksep="0.65", fontname="DejaVu Sans", fontsize=25, labelloc=t, label="Casting without an eligible target — Confirmed\nAssumes the ability is otherwise usable"];
  node [shape=box, style="rounded,filled", fontname="DejaVu Sans", fontsize=20, margin="0.22,0.16", color="#334155", penwidth=2];
  edge [fontname="DejaVu Sans", fontsize=17, penwidth=2, arrowsize=0.9];
- start [label="No eligible target for the ability", fillcolor="#e2e8f0"];
+ start [label="No eligible target for the ability\nPre-cast indication shows no assisted target", fillcolor="#e2e8f0"];
  directional [label="Directional attack", fillcolor="#dbeafe"];
  targeted [label="Specific-target ability", fillcolor="#ede9fe"];
- execute [label="Execute along intended aim\nAttack can miss", fillcolor="#dbeafe"];
- animate [label="Play cast animation\nSpend defined resource cost", fillcolor="#ede9fe"];
- no_effect [label="No ability effects", fillcolor="#ede9fe"];
- open [label="OPEN: Cooldown consumption\nValidation timing / target loss / feedback", fillcolor="#fef3c7", color="#b45309"];
+ execute [label="Execute along intended aim\nAttack can miss\nNormal resource cost + cooldown", fillcolor="#dbeafe"];
+ animate [label="Play cast animation\nSpend resource cost + normal cooldown", fillcolor="#ede9fe"];
+ no_effect [label="No ability effects\nGive distinct no-effect feedback", fillcolor="#ede9fe"];
+ open [label="OPEN: Commitment / validation timing\nTarget loss / exact feedback presentation", fillcolor="#fef3c7", color="#b45309"];
  {rank=same; directional; targeted;}
  start -> directional [color="#2563eb"];
  start -> targeted [color="#7c3aed"];

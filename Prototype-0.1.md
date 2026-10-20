@@ -119,18 +119,24 @@ When no eligible target is available to the ability and it is otherwise usable:
 
 This rule does not waive other casting requirements. It does not give every ability a resource cost or establish a new resource type; use that ability's defined cost.
 
-**Open:** Whether a no-target cast consumes its normal cooldown; target-selection/validation timing; behavior when a target becomes invalid during a cast; and feedback identifying a cast with no effects. No cast-start or cast-completion snapshot rule is implied here.
+**Confirmed:** No-target casts consume the ability's normal cooldown as well as its defined resource cost. The cast commits those normal costs regardless of whether it connects; lacking a target does not waive or refund them. This does not assign a cooldown to an ability that otherwise has none. Exact cost/cooldown commitment timing still requires design.
+
+**Confirmed feedback requirements:** Clearly indicate the assisted target before casting, including whether an eligible assisted target is available. Give distinct feedback when a target-required cast produces no ability effects. This is presentation feedback, not a substitute gameplay effect or a refund. Exact markers, colors, text, sounds, and other presentation choices remain Open.
+
+**Open:** Resource/cooldown commitment timing; target-selection/validation timing; behavior when a target becomes invalid during a cast; and exact feedback presentation. No cast-start or cast-completion snapshot rule is implied here.
 
 ### Required behavior checks
 
 These describe agreed behavior for future validation; no gameplay implementation has been tested:
 
 - Without an eligible assisted enemy, a directional attack still executes in the resolved aim direction and may miss.
-- Without an eligible target, an otherwise usable target-required ability plays its cast animation, spends its defined resource cost, and applies no ability effects.
+- Without an eligible target, an otherwise usable target-required ability plays its cast animation, spends its defined resource cost, consumes its normal cooldown, and applies no ability effects.
+- A no-target directional attack consumes its normal defined costs/cooldown even if it misses.
+- The player can identify the assisted target, or its absence, before casting and distinguish a target-required cast with no effects from a successful application.
 
 ![Casting without an eligible target](diagrams/no-target-casting.svg)
 
-*The branches distinguish a directional attack executing into empty space from a target-required cast producing no effects. Cooldown consumption remains Open. [Zoomable SVG](diagrams/no-target-casting.svg) · [Editable Graphviz source](diagrams/no-target-casting.dot).*
+*The branches distinguish a directional attack executing into empty space from a target-required cast producing no effects. Normal cooldown/resource costs and feedback requirements are confirmed; exact commitment timing and presentation remain Open. [Zoomable SVG](diagrams/no-target-casting.svg) · [Editable Graphviz source](diagrams/no-target-casting.dot).*
 
 ## Utility and buff exploration
 
