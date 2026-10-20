@@ -160,11 +160,17 @@ Selecting a target therefore does not authorize a projectile to ignore other ene
 
 The light correction preserves collision and interception. It does not guarantee that the original selected enemy is hit or authorize switching the selected target in flight. Untargeted directional projectiles can still execute along the intended aim without a selected enemy; this rule does not assign them a new enemy automatically.
 
-**Open:** Steering strength/turn limits and tuning values; projectile speed/lifetime; behavior if the selected enemy becomes invalid after launch; stronger homing variants; terrain interactions; piercing/chaining; and post-hit continuation. No first-hit stopping rule or terrain-blocking default has yet been approved.
+**Confirmed ordinary-projectile defaults:**
+
+- Stop at the first enemy or blocking terrain hit.
+- If the selected enemy dies after launch, continue along the current heading without acquiring a new target.
+- Piercing, chaining, and stronger homing must be explicit ability properties or modifiers, not hidden behavior of every ordinary projectile.
+
+**Open:** Steering strength/turn limits and tuning values; projectile speed/lifetime; post-launch invalidity cases other than target death; and detailed special-modifier behavior. The ordinary first-hit stopping rule does not decide piercing continuation or make piercing ignore terrain.
 
 ![Projectile interception after release](diagrams/projectile-interception.svg)
 
-*Default projectiles lightly drift toward their selected enemy, while collision still permits interception by another enemy. Steering tuning and post-hit continuation remain Open. [Zoomable SVG](diagrams/projectile-interception.svg) · [Editable Graphviz source](diagrams/projectile-interception.dot).*
+*Default projectiles lightly drift toward their selected enemy, while collision still permits interception by another enemy. Ordinary shots stop on the first enemy/blocking terrain hit; if their target dies in flight, they continue along their current heading. Special-modifier behavior remains separate. [Zoomable SVG](diagrams/projectile-interception.svg) · [Editable Graphviz source](diagrams/projectile-interception.dot).*
 
 ### Required behavior checks
 
@@ -175,7 +181,21 @@ These are design expectations for future validation, not executed gameplay tests
 - An enemy entering a released projectile's path can intercept the hit even when a different enemy was originally selected.
 - With a selected moving enemy, a default projectile lightly corrects its flight so ordinary use does not require precise player leading; assess the strength during gameplay testing.
 - Light correction preserves collision with intervening enemies rather than guaranteeing arrival at the selected enemy.
+- An ordinary projectile stops on its first enemy or blocking terrain hit.
+- If the selected enemy dies after launch, the projectile continues along its current heading without acquiring a new target.
 - A directional attack without an assisted target still executes along the intended direction; target-required cast validation does not suppress all untargeted projectiles.
+
+## Projectile modifier exploration
+
+Explicit ability properties/modifiers can alter the ordinary defaults. This is not approval of particular talent acquisitions, costs, or a modifier-combination resolution order.
+
+| Modifier | Decision state and direction |
+|---|---|
+| Homing | **Testing Baseline:** Reuse the shared steering modifier at its strongest supported setting. The exact maximum and parameters remain Open. The user's possible close-range hit-assistance radius is an **Open proposal**, not an unconditional guaranteed hit. |
+| Chaining | **Open proposal:** Reuse the specific-target ability rules when selecting/resolving chain targets. Hop selection/validation timing, traversal, interception, repeat targets, chain limits, and cost policy are not yet agreed. |
+| Piercing | **Open clarification:** Continue after an enemy hit rather than destroying the projectile on that hit. Hit-repeat prevention, penetration limits, terrain behavior, and interactions with homing/chaining still need agreement; no unlimited-repeat damage rule is approved. |
+
+The possible homing hit-assistance radius must be reconciled with confirmed enemy interception and ordinary terrain blocking before adoption. A forgiving single-target hit check does not by itself define area damage. No stronger-homing rule currently guarantees bypassing an intervening enemy or terrain.
 
 ## Utility and buff exploration
 

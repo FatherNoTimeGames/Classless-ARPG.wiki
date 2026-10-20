@@ -1,14 +1,15 @@
 digraph Interception {
- graph [rankdir=TB, bgcolor="#f8fafc", pad="0.45", nodesep="0.55", ranksep="0.65", fontname="DejaVu Sans", fontsize=25, labelloc=t, label="Light projectile steering and interception — Confirmed\nReduce precise-leading demands without guaranteeing a hit"];
+ graph [rankdir=TB, bgcolor="#f8fafc", pad="0.45", nodesep="0.55", ranksep="0.65", fontname="DejaVu Sans", fontsize=25, labelloc=t, label="Ordinary projectile defaults — Confirmed\nLight steering; collision determines the actual hit"];
  node [shape=box, style="rounded,filled", fontname="DejaVu Sans", fontsize=20, margin="0.22,0.16", color="#334155", penwidth=2];
  edge [fontname="DejaVu Sans", fontsize=17, penwidth=2, arrowsize=0.9];
- selected [label="Enemy A was the selected target\nA is not a guaranteed hit recipient", fillcolor="#dbeafe"];
- projectile [label="Projectile is released\nLightly drifts toward selected enemy A", fillcolor="#ede9fe"];
- intervene [label="Enemy B enters the projectile path", fillcolor="#fee2e2"];
- impact [label="B can intercept and receive the hit\nCollision does not reassign the cast target", fillcolor="#dcfce7"];
- open [label="OPEN: Steering strength / limits / target loss\nTerrain / piercing / chaining / post-hit continuation", fillcolor="#fef3c7", color="#b45309"];
- selected -> projectile [label="intended target", color="#2563eb"];
- projectile -> intervene [color="#7c3aed"];
- intervene -> impact [label="interception", color="#b91c1c"];
- impact -> open [style=dashed, dir=none, color="#b45309"];
+ projectile [label="Released projectile\nLightly drifts toward selected enemy A", fillcolor="#ede9fe"];
+ lost [label="Selected enemy dies in flight\nContinue along current heading\nDo not acquire a new target", fillcolor="#dbeafe"];
+ impact [label="First enemy hit (A or interceptor B)\nor blocking terrain hit", fillcolor="#fee2e2"];
+ stop [label="Ordinary projectile stops\nA was never a guaranteed hit recipient", fillcolor="#dcfce7"];
+ open [label="OPEN: Steering tuning / other invalidity cases\nSpecial homing, piercing, and chaining details", fillcolor="#fef3c7", color="#b45309"];
+ projectile -> lost [label="if target dies", color="#2563eb"];
+ projectile -> impact [label="collision during flight", color="#7c3aed"];
+ lost -> impact [label="collision during flight", color="#2563eb"];
+ impact -> stop [color="#b91c1c"];
+ stop -> open [style=dashed, dir=none, color="#b45309", label="explicit modifiers can change defaults"];
 }
