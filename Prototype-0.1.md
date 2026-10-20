@@ -156,6 +156,8 @@ After a projectile is released, another enemy entering its path can intercept it
 
 Selecting a target therefore does not authorize a projectile to ignore other enemies in its path.
 
+**Confirmed shared projectile properties:** All projectiles have steering-strength and contact-radius properties. Ordinary projectile defaults use light steering/drift toward the selected enemy and a baseline contact radius; homing projectiles use the high end of both properties. Exact values and supported ranges remain Open. Contact radius governs forgiving hit contact; it is separate from target-acquisition range and area-damage radius.
+
 **Confirmed default trajectory direction:** Use light steering/drift toward the selected enemy to reduce repeated misses against moving targets. Ordinary projectile use should not require the player to precisely lead the enemy. This refines the previously unresolved trajectory choice; the proposed strictly straight-flight default was not adopted.
 
 The light correction preserves collision and interception. It does not guarantee that the original selected enemy is hit or authorize switching the selected target in flight. Untargeted directional projectiles can still execute along the intended aim without a selected enemy; this rule does not assign them a new enemy automatically.
@@ -166,7 +168,7 @@ The light correction preserves collision and interception. It does not guarantee
 - If the selected enemy dies after launch, continue along the current heading without acquiring a new target.
 - Piercing, chaining, and stronger homing must be explicit ability properties or modifiers, not hidden behavior of every ordinary projectile.
 
-**Open:** Steering strength/turn limits and tuning values; projectile speed/lifetime; post-launch invalidity cases other than target death; and detailed special-modifier behavior. The ordinary first-hit stopping rule does not decide piercing continuation or make piercing ignore terrain.
+**Open:** Steering/contact-radius values and limits; projectile speed/lifetime; post-launch invalidity cases other than target death; and detailed modifier interactions. Piercing continuation and its one-hit-per-enemy rule are recorded below; piercing does not grant passage through blocking terrain.
 
 ![Projectile interception after release](diagrams/projectile-interception.svg)
 
@@ -187,15 +189,32 @@ These are design expectations for future validation, not executed gameplay tests
 
 ## Projectile modifier exploration
 
-Explicit ability properties/modifiers can alter the ordinary defaults. This is not approval of particular talent acquisitions, costs, or a modifier-combination resolution order.
+Explicit ability properties/modifiers can alter ordinary defaults. The following mechanical directions are **Confirmed**; no specific talent acquisition, cost, or modifier-combination resolution order follows from them.
 
-| Modifier | Decision state and direction |
-|---|---|
-| Homing | **Testing Baseline:** Reuse the shared steering modifier at its strongest supported setting. The exact maximum and parameters remain Open. The user's possible close-range hit-assistance radius is an **Open proposal**, not an unconditional guaranteed hit. |
-| Chaining | **Open proposal:** Reuse the specific-target ability rules when selecting/resolving chain targets. Hop selection/validation timing, traversal, interception, repeat targets, chain limits, and cost policy are not yet agreed. |
-| Piercing | **Open clarification:** Continue after an enemy hit rather than destroying the projectile on that hit. Hit-repeat prevention, penetration limits, terrain behavior, and interactions with homing/chaining still need agreement; no unlimited-repeat damage rule is approved. |
+| Property/modifier | Confirmed behavior | Still Open |
+|---|---|---|
+| Shared projectile properties | Every projectile has steering strength and contact radius. Ordinary projectiles use baseline values. | Numeric values, supported ranges, and contact-resolution details. |
+| Homing | Use the high end of both shared properties: steering strength and contact radius. This refines the earlier steering-only testing direction. | Exact high-end settings and tuning; no unconditional hit or obstacle bypass has been approved. |
+| Piercing | Survive an enemy hit, apply its hit, and continue; hit each enemy at most once per projectile. The projectile may hit multiple different enemies. | Penetration limits/lifetime, repeat-hit identity across chained segments, and interaction order with homing/chaining. Blocking terrain remains blocking. |
+| Projectile chaining | Chaining can be a modifier on a projectile and triggers on hit. Traveling projectile behavior retains the projectile rules. | Hop targeting/validation, traversal details, hop limits, repeat targets, and interaction with piercing. |
+| Target-required chaining | Support a target-required form such as chain lightning, using the shared specific-target spell rules. | Subsequent hop targeting/validation, timing, obstruction/interception rules for targeted jumps, hop limits, and cost policy. |
 
-The possible homing hit-assistance radius must be reconciled with confirmed enemy interception and ordinary terrain blocking before adoption. A forgiving single-target hit check does not by itself define area damage. No stronger-homing rule currently guarantees bypassing an intervening enemy or terrain.
+The per-projectile piercing rule means **one hit per enemy for each projectile**, not one enemy total. How a chain segment shares projectile identity or hit history is not yet decided.
+
+The earlier optional idea of guaranteeing a homing hit is refined into higher steering/contact-radius settings. A separate unconditional guarantee is not approved. Shared contact radius does not by itself cause area damage or waive enemy interception and ordinary terrain blocking.
+
+![Shared projectile properties, homing, piercing, and chaining](diagrams/projectile-properties.svg)
+
+*Solid arrows describe confirmed shared properties and supported behavior forms; dashed lines identify unresolved tuning and composition dependencies. This is a design relationship diagram, not a final scene/script architecture. [Zoomable SVG](diagrams/projectile-properties.svg) · [Editable Graphviz source](diagrams/projectile-properties.dot).*
+
+### Required behavior checks
+
+These are future validation expectations, not executed gameplay tests:
+
+- Ordinary and homing projectiles expose the same steering-strength and contact-radius properties, with homing using the high end of both.
+- A piercing projectile can hit two different enemies, but cannot apply its projectile hit repeatedly to the same enemy merely by overlapping it over multiple updates.
+- A projectile's chaining modifier triggers on hit; the traveling projectile form retains collision/interception behavior.
+- The target-required chain-lightning form follows the agreed target-required casting rules, including costs/cooldown and no-effects feedback when cast without an eligible target.
 
 ## Utility and buff exploration
 

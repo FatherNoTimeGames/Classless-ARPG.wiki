@@ -1,12 +1,12 @@
 digraph Interception {
- graph [rankdir=TB, bgcolor="#f8fafc", pad="0.45", nodesep="0.55", ranksep="0.65", fontname="DejaVu Sans", fontsize=25, labelloc=t, label="Ordinary projectile defaults — Confirmed\nLight steering; collision determines the actual hit"];
+ graph [rankdir=TB, bgcolor="#f8fafc", pad="0.45", nodesep="0.55", ranksep="0.65", fontname="DejaVu Sans", fontsize=25, labelloc=t, label="Ordinary projectile defaults — Confirmed\nShared steering/contact radius; collision determines the actual hit"];
  node [shape=box, style="rounded,filled", fontname="DejaVu Sans", fontsize=20, margin="0.22,0.16", color="#334155", penwidth=2];
  edge [fontname="DejaVu Sans", fontsize=17, penwidth=2, arrowsize=0.9];
- projectile [label="Released projectile\nLightly drifts toward selected enemy A", fillcolor="#ede9fe"];
+ projectile [label="Released projectile\nLight drift toward selected enemy A\nBaseline contact radius", fillcolor="#ede9fe"];
  lost [label="Selected enemy dies in flight\nContinue along current heading\nDo not acquire a new target", fillcolor="#dbeafe"];
  impact [label="First enemy hit (A or interceptor B)\nor blocking terrain hit", fillcolor="#fee2e2"];
  stop [label="Ordinary projectile stops\nA was never a guaranteed hit recipient", fillcolor="#dcfce7"];
- open [label="OPEN: Steering tuning / other invalidity cases\nSpecial homing, piercing, and chaining details", fillcolor="#fef3c7", color="#b45309"];
+ open [label="OPEN: Steering / contact-radius tuning\nOther invalidity cases / modifier composition", fillcolor="#fef3c7", color="#b45309"];
  projectile -> lost [label="if target dies", color="#2563eb"];
  projectile -> impact [label="collision during flight", color="#7c3aed"];
  lost -> impact [label="collision during flight", color="#2563eb"];

@@ -1,0 +1,23 @@
+digraph Properties {
+ graph [rankdir=TB, bgcolor="#f8fafc", pad="0.45", nodesep="0.55", ranksep="0.65", fontname="DejaVu Sans", fontsize=25, labelloc=t, label="Shared projectile properties and modifiers — Confirmed directions\nTuning and combination rules remain Open"];
+ node [shape=box, style="rounded,filled", fontname="DejaVu Sans", fontsize=20, margin="0.22,0.16", color="#334155", penwidth=2];
+ edge [fontname="DejaVu Sans", fontsize=17, penwidth=2, arrowsize=0.9];
+ base [label="Every projectile", fillcolor="#dbeafe"];
+ steer [label="Steering strength", fillcolor="#dbeafe"];
+ radius [label="Contact radius\nSeparate from acquisition / area damage", fillcolor="#dbeafe"];
+ homing [label="Homing projectile\nHigh end of both properties", fillcolor="#dcfce7"];
+ pierce [label="Piercing modifier\nSurvive enemy hit and continue\nOne hit per enemy per projectile", fillcolor="#ede9fe"];
+ chain [label="Projectile chaining modifier\nTriggers on hit\nTraveling form uses projectile rules", fillcolor="#ede9fe"];
+ targeted [label="Chain lightning\nTarget-required chaining form\nUses shared specific-target rules", fillcolor="#dcfce7"];
+ open [label="OPEN: Numerical tuning / chain-hop rules\nHit-history identity / modifier composition", fillcolor="#fef3c7", color="#b45309"];
+ base -> steer [label="shared property", color="#2563eb"];
+ base -> radius [label="shared property", color="#2563eb"];
+ steer -> homing [color="#15803d"];
+ radius -> homing [color="#15803d"];
+ base -> pierce [label="can carry", color="#7c3aed"];
+ base -> chain [label="can carry", color="#7c3aed"];
+ chain -> targeted [label="another supported chaining form", dir=none, color="#15803d"];
+ homing -> open [style=dashed, dir=none, color="#b45309"];
+ pierce -> open [style=dashed, dir=none, color="#b45309"];
+ targeted -> open [style=dashed, dir=none, color="#b45309"];
+}
