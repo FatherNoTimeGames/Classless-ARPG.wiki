@@ -58,11 +58,12 @@ The wiki is the authoritative design reference. Start with the [Game Design Over
 
 ## Collaboration and project tracking
 
+- [Development lifecycle](Game-Design-Overview#17-development-lifecycle)
+  - [Prototype 0.1](Prototype-0.1)
 - [Project Status](Project-Status)
 - [Collaborative design workflow](Game-Design-Overview#15-collaborative-design-workflow)
   - [Decision states](Game-Design-Overview#154-decision-states)
 - [Wiki organization and maintenance](Game-Design-Overview#16-wiki-organization-and-maintenance)
-- [Development lifecycle](Game-Design-Overview#17-development-lifecycle)
 - [GitHub and commit discipline](Game-Design-Overview#18-github-and-commit-discipline)
   - [Ten-commit wiki audit](Game-Design-Overview#182-ten-commit-wiki-audit)
   - [Session continuity](Game-Design-Overview#183-session-continuity)

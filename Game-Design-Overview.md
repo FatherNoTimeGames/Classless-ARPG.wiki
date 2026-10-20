@@ -130,7 +130,7 @@ Combat is real-time, deliberate, and manually controlled. The intended feel comb
 
 Characteristics:
 
-- Top-down or isometric perspective.
+- Elevated camera over a 3D world; exact camera behavior remains to be designed.
 - Direct character movement.
 - Manual ability activation.
 - No tab targeting.
@@ -499,7 +499,9 @@ Potential interface approaches include radial menus, shortcut layers, and contex
 
 ## 11.4 Visual Direction
 
-The game should use a readable, performance-conscious dark fantasy presentation. Exact art style remains undecided.
+The game should use a readable, performance-conscious dark fantasy presentation.
+
+**Confirmed visual direction:** Low-poly 3D with pixel textures and an elevated camera. Specific art treatment and camera behavior remain to be designed. See [Prototype 0.1](Prototype-0.1) for the conditional permission concerning early prototype presentation.
 
 Priorities:
 
@@ -944,7 +946,7 @@ Likely prototype systems include:
 9. Basic enemies and encounters.
 10. Testing, simulation, and debugging tools.
 
-The exact order and scope should be determined through milestone planning. Do not expand content substantially before the foundational systems are sufficiently reliable.
+The agreed initial purpose and scope are recorded in [Prototype 0.1](Prototype-0.1). Detailed mechanics and acceptance criteria still require milestone design. Do not expand content substantially before the foundational systems are sufficiently reliable.
 
 ---
 
@@ -952,8 +954,8 @@ The exact order and scope should be determined through milestone planning. Do no
 
 The following remain unresolved:
 
-- Exact camera perspective.
-- Art style and rendering approach.
+- Exact elevated-camera behavior and projection.
+- Specific low-poly 3D art treatment, pixel-texture specifications, and rendering approach.
 - Character level cap.
 - **Final talent-point award rate and timing (provisional baseline: one point per level starting at level 2).**
 - **Whether unspent talent points can be banked freely (provisional baseline: yes, after satisfying the first-active requirement).**
