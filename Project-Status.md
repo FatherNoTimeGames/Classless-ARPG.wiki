@@ -1,15 +1,16 @@
 # Project Status
 
 - **Milestone:** Prototype 0.1; purpose and initial scope agreed.
-- **Phase:** Wiki Design / directional target assistance baseline.
-- **Current page/section:** [Prototype 0.1](Prototype-0.1); directional target assistance documented alongside aim priority, held-aim strafing, remapping, and existing milestone scope/baselines.
+- **Phase:** Wiki Design / no-target casting rules.
+- **Current page/section:** [Prototype 0.1](Prototype-0.1); no-target casting documented: directional attacks execute; target-required casts animate and spend resources without ability effects. Cooldown consumption remains Open.
 - **Completed:** Organized Home and originally preserved its design document verbatim as [Game Design Overview](Game-Design-Overview); subsequent agreed design updates are recorded in Git. Completed [Wiki Audit 001](Wiki-Audit-001) across every current page, diagram/source, and both project histories. The code repository remains empty.
 - **Confirmed decisions:** Existing design remains authoritative, with agreed revisions recorded below. Level 1 starts with weapon, autoattack, and dash; level 2 first selection is an eligible non-healing active; level 3 onward uses a unified active/passive pool. Free respecialization and controller access to every learned active ability remain requirements. Draft Mode implementation is deferred until Free Mode 1.0 is complete.
 - **New confirmed decisions:** Integrated arena loop to test classless build diversity on a controller; separate ability-access stress test; intended low-poly 3D presentation with pixel textures and an elevated camera. Early 2D is only conditionally permitted if transition is easy; no prototype implementation path is selected. Equipment progression, loot generation, and dungeon structure wait for later prototypes.
 - **Testing Baseline:** One talent point per level from level 2; banking points subject to the first-active requirement; fixed-orientation orthographic camera; 6–8 talent-acquired actives in a typical synergy-focused build, excluding autoattack/dash; two unmodified face-button shortcuts plus four modified shortcuts (six total); directional aim priority: held aim permits strafing, movement restores attack facing when aim is released, and idle retains facing; gentle target assistance favors eligible enemies within ability range closest to the intended aim direction. These remain provisional. Typical count is not an acquisition or loadout cap; all learned actives remain accessible.
+- **New confirmed casting rule:** Without an eligible target, otherwise usable directional attacks execute along aim and can miss; target-required abilities play their cast animation and spend resources but produce no ability effects. No cooldown rule has been approved.
 - **Open:** [Existing design questions](Game-Design-Overview#20-open-design-questions), including detailed Prototype 0.1 mechanics and acceptance criteria. Purpose/scope approval does not authorize unspecified mechanics.
 - **Blockers / implementation issues:** No game implementation exists in the selected code repository. Prototype design must be completed before production implementation.
-- **Next task:** Resolve behavior when assistance finds no target, then target retention/switching and ground targeting using the agreed directional baseline. Then complete autoattack/dash bindings, modifier behavior, access beyond six shortcuts, camera framing/follow, and acceptance criteria. Utility/buff purchases remain an Open exploration topic; no specific ability approved. No unresolved audit contradiction blocks further design; implementation remains gated by incomplete milestone design.
+- **Next task:** Resolve no-target cooldown consumption and feedback, then target validation/loss, retention/switching, and ground targeting using the agreed directional baseline. Then complete autoattack/dash bindings, modifier behavior, access beyond six shortcuts, camera framing/follow, and acceptance criteria. Utility/buff purchases remain an Open exploration topic; no specific ability approved. No unresolved audit contradiction blocks further design; implementation remains gated by incomplete milestone design.
 
 ## Organization findings
 
@@ -21,8 +22,8 @@
 
 ## Persistent audit counter
 
-- **Combined commits through this update: 11** (eleven wiki commits including this update; no code commits exist at inspection).
+- **Combined commits through this update: 12** (twelve wiki commits including this update; no code commits exist at inspection).
 - **Last comprehensive audit:** [Wiki Audit 001](Wiki-Audit-001), covering combined commits 1–10 and all current wiki content.
-- **Commits since last audit: 1.**
-- **Next comprehensive audit:** Combined commit 20, after nine further wiki/code commits. Count status-only and audit-only commits too.
-- **Resume procedure:** Read this status, the latest audit, relevant wiki pages, and repository instructions. Compare both Git histories against the update identified by “Record directional target-assistance testing baseline” to count intervening commits. Review changes and affected documentation before committing.
+- **Commits since last audit: 2.**
+- **Next comprehensive audit:** Combined commit 20, after eight further wiki/code commits. Count status-only and audit-only commits too.
+- **Resume procedure:** Read this status, the latest audit, relevant wiki pages, and repository instructions. Compare both Git histories against the update identified by “Document no-target casts and resource expenditure” to count intervening commits. Review changes and affected documentation before committing.

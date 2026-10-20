@@ -63,10 +63,10 @@
 <!-- open -->
 <g id="node5" class="node">
 <title>open</title>
-<path fill="#fef3c7" stroke="#b45309" stroke-width="2" d="M542,-90C542,-90 107,-90 107,-90 101,-90 95,-84 95,-78 95,-78 95,-12 95,-12 95,-6 101,0 107,0 107,0 542,0 542,0 548,0 554,-6 554,-12 554,-12 554,-78 554,-78 554,-84 548,-90 542,-90"/>
+<path fill="#fef3c7" stroke="#b45309" stroke-width="2" d="M617.5,-90C617.5,-90 31.5,-90 31.5,-90 25.5,-90 19.5,-84 19.5,-78 19.5,-78 19.5,-12 19.5,-12 19.5,-6 25.5,0 31.5,0 31.5,0 617.5,0 617.5,0 623.5,0 629.5,-6 629.5,-12 629.5,-12 629.5,-78 629.5,-78 629.5,-84 623.5,-90 617.5,-90"/>
 <text text-anchor="middle" x="324.5" y="-62" font-family="DejaVu Sans" font-size="20.00">OPEN: Assistance strength and angle limits</text>
 <text text-anchor="middle" x="324.5" y="-40" font-family="DejaVu Sans" font-size="20.00">Obstructions, ties, retention / switching</text>
-<text text-anchor="middle" x="324.5" y="-18" font-family="DejaVu Sans" font-size="20.00">No&#45;target behavior and ability applicability</text>
+<text text-anchor="middle" x="324.5" y="-18" font-family="DejaVu Sans" font-size="20.00">Ability applicability; no&#45;target rule documented separately</text>
 </g>
 <!-- preference&#45;&gt;open -->
 <g id="edge4" class="edge">

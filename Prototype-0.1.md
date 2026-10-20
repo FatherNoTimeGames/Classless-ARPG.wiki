@@ -94,7 +94,7 @@ Test gentle target assistance toward an **eligible enemy closest to the intended
 
 The intended direction comes from the existing directional-input priority: held manual aim, otherwise movement-facing aim, otherwise retained facing. This assistance is not tab targeting or an agreement to persistent enemy lock-on.
 
-The baseline establishes selection intent, not guaranteed hits or a complete targeting algorithm. Assistance strength, angular limits, detailed eligibility/obstruction rules, tie-breaking, target retention/switching, applicability to individual ability types, and behavior with no eligible target remain Open. No numeric parameters have been agreed.
+The baseline establishes selection intent, not guaranteed hits or a complete targeting algorithm. Assistance strength, angular limits, detailed eligibility/obstruction rules, tie-breaking, target retention/switching, and applicability to individual ability types remain Open. No numeric parameters have been agreed.
 
 ### Required behavior checks
 
@@ -106,7 +106,31 @@ These are future validation expectations, not executed gameplay tests:
 
 ![Directional target-assistance baseline](diagrams/target-assistance.svg)
 
-*Solid arrows show the agreed inputs and selection preference. The amber note identifies details still requiring design; it does not specify fallback or lock-on behavior. [Zoomable SVG](diagrams/target-assistance.svg) · [Editable Graphviz source](diagrams/target-assistance.dot).*
+*Solid arrows show the agreed inputs and selection preference. The amber note identifies details still requiring design. No-target casting is documented separately below; persistent lock-on has not been selected. [Zoomable SVG](diagrams/target-assistance.svg) · [Editable Graphviz source](diagrams/target-assistance.dot).*
+
+## Casting without an eligible target — Confirmed
+
+When no eligible target is available to the ability and it is otherwise usable:
+
+| Ability type | Behavior |
+|---|---|
+| Directional attack, such as a projectile or melee swing | Execute along the intended aim direction; the attack can miss. Lack of an assisted enemy does not prevent activation. |
+| Ability requiring a specific target | Play the cast animation and spend the resource cost, but produce no ability effects. Lack of a target does not prevent the cast or refund the resource cost. |
+
+This rule does not waive other casting requirements. It does not give every ability a resource cost or establish a new resource type; use that ability's defined cost.
+
+**Open:** Whether a no-target cast consumes its normal cooldown; target-selection/validation timing; behavior when a target becomes invalid during a cast; and feedback identifying a cast with no effects. No cast-start or cast-completion snapshot rule is implied here.
+
+### Required behavior checks
+
+These describe agreed behavior for future validation; no gameplay implementation has been tested:
+
+- Without an eligible assisted enemy, a directional attack still executes in the resolved aim direction and may miss.
+- Without an eligible target, an otherwise usable target-required ability plays its cast animation, spends its defined resource cost, and applies no ability effects.
+
+![Casting without an eligible target](diagrams/no-target-casting.svg)
+
+*The branches distinguish a directional attack executing into empty space from a target-required cast producing no effects. Cooldown consumption remains Open. [Zoomable SVG](diagrams/no-target-casting.svg) · [Editable Graphviz source](diagrams/no-target-casting.dot).*
 
 ## Utility and buff exploration
 
