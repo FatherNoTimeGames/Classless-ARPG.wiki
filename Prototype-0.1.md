@@ -36,15 +36,15 @@ The user conditionally permits an early 2D top-down prototype if transitioning t
 
 Use an elevated, fixed-orientation orthographic camera for now. This replaces the previously unresolved choice of camera orientation and projection for prototype testing, while remaining revisable after evaluation.
 
-Camera angle, view size, follow behavior, and aiming controls have not been agreed. Do not infer a stationary world-space camera, a specific controller mapping, or a targeting mechanic from fixed orientation.
+Camera angle, view size, and follow behavior have not been agreed. The directional-aiming baseline below is separate from the camera choice; neither establishes a stationary world-space camera or an enemy-selection mechanic.
 
 ## Active-ability count and synergies
 
 **Confirmed:** Count talent-acquired active abilities separately from the basic starting autoattack and universal dash. Those two starting capabilities are excluded from the typical active-ability metric.
 
-**Testing Baseline:** Balance around **6–8 talent-acquired active abilities** in a typical synergy-focused build, alongside meaningful passive investments. This refines the earlier fewer-than-10 expectation.
+**Testing Baseline:** Balance around **6–8 talent-acquired active abilities** in a typical synergy-focused build, alongside meaningful passive investments. This replaces the earlier arbitrary fewer-than-10 expectation.
 
-**Confirmed:** Players may invest in more than 10 active abilities, subject to normal progression and eligibility rules. Every learned active remains accessible. The tag system must make relevant synergies understandable so that players can make informed choices between actives and passives.
+**Confirmed:** Players may learn as many active abilities as their eventual total talent-point cap/budget and normal eligibility rules allow. Ten has no special significance as a threshold. Every learned active remains accessible. The tag system must make relevant synergies understandable so that players can make informed choices between actives and passives.
 
 No final character level cap or talent-point budget follows from this baseline. The larger-toolkit stress test remains required; normal shortcut capacity must not become an equipped-ability cap.
 
@@ -58,7 +58,23 @@ No final character level cap or talent-point budget follows from this baseline. 
 
 Autoattack and dash are additional baseline capabilities with bindings still to be designed. Two unmodified plus four modified shortcuts provide six, rather than eight, immediate ability shortcuts. The balance range remains 6–8 actives; trigger use may expand access and lead to a balance revision later, but no trigger layout has been selected.
 
-Specific button assignments, modifier behavior, targeting, and access to learned abilities beyond these shortcuts remain unresolved. The six-shortcut direction does not authorize restricting learned abilities to six equipped slots. Complete these details and usability criteria before implementation.
+Specific button assignments, modifier behavior, enemy/ground targeting, and access to learned abilities beyond these shortcuts remain unresolved. The six-shortcut direction does not authorize restricting learned abilities to six equipped slots. Complete these details and usability criteria before implementation.
+
+## Directional aiming — Testing Baseline
+
+- Attacks use movement-facing direction by default.
+- Right-stick aiming overrides the movement-facing direction.
+- Releasing the right stick retains the chosen aim, allowing the thumb to move to a face-button ability without maintaining stick pressure.
+
+This accepts the proposed movement-facing default with a right-stick override. The return/reset rule after manual aiming still needs discussion. Enemy-selection assistance, sticky targeting, autoattack activation, dash direction, and ground-target placement are not settled by this baseline.
+
+![Directional aiming baseline and unresolved reset rule](diagrams/directional-aiming.svg)
+
+*Blue paths show movement-facing aim; purple paths show manual aim and retention. The amber note identifies an unresolved rule, not an implemented transition. This diagram describes direction selection only, not hit detection or enemy selection. [Zoomable SVG](diagrams/directional-aiming.svg) · [Editable Graphviz source](diagrams/directional-aiming.dot).*
+
+## Utility and buff exploration
+
+The user requested exploration of inexpensive, single-purchase utility and buff talents that are broadly useful and competitive with higher-tier focused choices, while remaining optional for effective builds. This is an **Open** exploration topic, not an approved prototype ability roster or talent-tier structure. Follow the [talent-system constraint and exploration note](Game-Design-Overview#76-broadly-useful-utility-and-buff-purchases).
 
 ## Deferred from this milestone
 

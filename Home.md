@@ -33,6 +33,7 @@ The wiki is the authoritative design reference. Start with the [Game Design Over
   - [Prerequisites](Game-Design-Overview#73-prerequisites)
   - [Talent ranks and costs](Game-Design-Overview#74-talent-ranks-and-costs)
   - [Systemic synergies](Game-Design-Overview#75-systemic-synergies)
+  - [Utility and buff exploration](Game-Design-Overview#76-broadly-useful-utility-and-buff-purchases)
   - [Talent interface](Game-Design-Overview#8-talent-interface)
 - [Equipment and character statistics](Game-Design-Overview#9-equipment-and-character-statistics)
 - [Enemies and encounters](Game-Design-Overview#10-enemies-and-encounters)

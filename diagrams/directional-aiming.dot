@@ -1,0 +1,20 @@
+digraph Aiming {
+ graph [rankdir=TB, bgcolor="#f8fafc", pad="0.5", nodesep="0.65", ranksep="0.7", fontname="DejaVu Sans", fontsize=26, labelloc=t, label="Directional aiming — Testing Baseline\nDirection selection only; no targeting assistance selected"];
+ node [shape=box, style="rounded,filled", fontname="DejaVu Sans", fontsize=21, margin="0.24,0.18", color="#334155", penwidth=2];
+ edge [fontname="DejaVu Sans", fontsize=18, penwidth=2, arrowsize=0.9];
+ movement [label="Movement direction", fillcolor="#dbeafe"];
+ facing [label="Default attack direction\nMovement-facing", fillcolor="#dbeafe"];
+ stick [label="Right-stick aim input", fillcolor="#ede9fe"];
+ manual [label="Manual aim overrides\nmovement-facing direction", fillcolor="#ede9fe"];
+ retained [label="Right stick released\nChosen aim is retained", fillcolor="#ede9fe"];
+ result [label="Resolved attack direction\nPlayer can press an ability button", fillcolor="#dcfce7"];
+ open [label="OPEN: When does manual aim\nreturn to movement-facing?\nNo reset rule selected", fillcolor="#fef3c7", color="#b45309"];
+ {rank=same; movement; stick;}
+ movement -> facing [color="#2563eb"];
+ facing -> result [label="default", color="#2563eb"];
+ stick -> manual [color="#7c3aed"];
+ manual -> result [label="override", color="#7c3aed"];
+ manual -> retained [label="release stick", color="#7c3aed"];
+ retained -> result [label="retain aim", color="#7c3aed"];
+ open -> retained [style=dashed, dir=none, color="#b45309", constraint=false];
+}

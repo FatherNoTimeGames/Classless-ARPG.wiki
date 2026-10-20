@@ -193,9 +193,9 @@ There is no small fixed limit on the number of active abilities a character may 
 
 **Every learned active ability must remain accessible during gameplay.**
 
-**Confirmed counting and access rules:** The basic starting autoattack and universal dash are excluded from the talent-acquired active-ability count. Players may invest in more than 10 active abilities, subject to the normal progression and eligibility rules; all learned actives remain usable. This freedom does not imply endless progression.
+**Confirmed counting and access rules:** The basic starting autoattack and universal dash are excluded from the talent-acquired active-ability count. Players may learn as many active abilities as their eventual total talent-point cap/budget and normal eligibility rules allow; all learned actives remain usable. The previously mentioned number 10 is arbitrary and is not a design threshold. The final talent-point cap has not been set.
 
-**Testing Baseline — typical build size:** Balance around **6–8 talent-acquired active abilities** in a typical synergy-focused build, with talent investment shared between actives and passives. This refines the earlier fewer-than-10 baseline. It is not an acquisition limit or an equipped-ability cap and does not establish a final level cap or talent-point budget.
+**Testing Baseline — typical build size:** Balance around **6–8 talent-acquired active abilities** in a typical synergy-focused build, with talent investment shared between actives and passives. This replaces the earlier arbitrary fewer-than-10 expectation. It is not an acquisition limit or an equipped-ability cap and does not establish a final level cap or talent-point budget.
 
 **Confirmed synergy-communication requirement:** The tag system must make relevant synergies understandable to players, including those choosing unusually active-heavy builds. Shared tags should communicate interactions; a particular tag schema or synergy-highlighting interface has not yet been approved.
 
@@ -217,6 +217,8 @@ The interface must accommodate characters with many learned abilities without be
 ### Controller Requirement
 
 Because controller gameplay is the primary target, unrestricted ability access must work effectively on Steam Deck from the first playable prototype. Controller accessibility is a core gameplay requirement, not a late-stage polish feature. The exact interface design remains open.
+
+**Testing Baseline — directional aiming:** Attacks face the movement direction by default. Right-stick aiming overrides that direction, and releasing the right stick retains the chosen aim so the player can press a face-button ability without maintaining stick pressure. The rule for returning from manual aim to movement-facing aim remains open. This agreement does not select sticky targeting, enemy lock-on, autoattack activation, dash direction, or ground-target placement rules. See [Prototype 0.1 targeting](Prototype-0.1#directional-aiming--testing-baseline).
 
 **Testing Baseline — shortcut layout:** Two dedicated, unmodified face-button ability shortcuts plus four face-button shortcuts accessed with a modifier provide six talent-acquired ability shortcuts. Autoattack and dash are separate baseline capabilities; their bindings have not been selected. The overall balance target remains 6–8 talent-acquired actives. Trigger-based shortcuts and a corresponding balance adjustment may be explored later; they are not yet a selected binding layout. See [Prototype 0.1](Prototype-0.1#controller-shortcuts--testing-baseline).
 
@@ -408,6 +410,15 @@ Possible interactions include:
 
 Favor reusable mechanical rules over individually scripted combinations.
 
+## 7.6 Broadly Useful Utility and Buff Purchases
+
+**Confirmed design constraint:** Broadly useful utility or buff talents must not become compulsory purchases for a build to work well. A focused build that forgoes them must remain competitive. This does not prohibit mechanically necessary prerequisites for specific synergies.
+
+**Open — exploration requested:** Investigate broadly useful, inexpensive, single-purchase utility and buff abilities that can compete for talent points with higher-tier options in a focused build. Their opportunity cost should create a genuine choice, rather than a universal purchase that focused builds must add to function well. No specific ability, power level, cost exception, or higher-tier talent structure has been approved by this exploration note. The existing preferred one-point unlock model still applies.
+
+The user cited Orzerk's passive in Palworld as an example motivating this concern. Its precise mechanic has not been established here; the reference does not authorize copying it or assert a particular balance finding about Palworld.
+
+
 ---
 
 # 8. Talent Interface
@@ -427,7 +438,7 @@ Potential features:
 
 Players should be able to understand what a talent does, why it is available, and how it interacts with existing abilities.
 
-**Confirmed:** The tag system must make relevant synergies obvious enough to support informed active/passive choices. This includes players who choose more than 10 active abilities; the 6–8 active balance baseline is not a restriction. Exact tag presentation and interaction explanations still require design.
+**Confirmed:** The tag system must make relevant synergies obvious enough to support informed active/passive choices. This includes players who choose active-heavy builds up to their talent-point budget; the 6–8 active balance baseline is not a restriction. Exact tag presentation and interaction explanations still require design.
 
 **Documentation diagrams do not dictate the game's talent interface.** Network graphs may be used to explain talent interactions during development without requiring the player-facing interface to use a network graph.
 
