@@ -28,7 +28,7 @@ This is a usability test fixture, not a new progression rule or a requirement to
 
 ## Presentation direction — Confirmed
 
-The intended game presentation is low-poly 3D with pixel textures and an elevated camera. Preserve the existing requirements for readable combat, dark fantasy presentation, and performance on Steam Deck and low-spec PC.
+The intended game presentation is low-poly 3D with pixel textures and an elevated camera. Valheim is the visual inspiration; its lighting techniques need not be reproduced, and lower-cost lighting is preferred for the target hardware. A close third-person camera is being considered in discussion; no fixed-orientation, orthographic, or third-person camera has been selected. Preserve the existing requirements for readable combat, dark fantasy presentation, and performance on Steam Deck and low-spec PC.
 
 The user conditionally permits an early 2D top-down prototype if transitioning to the intended 3D presentation would be easy. No 2D implementation path has been selected. Prototype implementation approach and exact camera behavior still require agreement; this page does not establish an orthographic or perspective projection.
 

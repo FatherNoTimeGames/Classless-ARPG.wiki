@@ -9,7 +9,7 @@
 - **Testing Baseline:** One talent point per level from level 2; banking points subject to the first-active requirement. Neither is confirmed.
 - **Open:** [Existing design questions](Game-Design-Overview#20-open-design-questions), including detailed Prototype 0.1 mechanics and acceptance criteria. Purpose/scope approval does not authorize unspecified mechanics.
 - **Blockers / implementation issues:** No game implementation exists in the selected code repository. Prototype design must be completed before production implementation.
-- **Next task:** Agree on the prototype implementation approach and camera behavior, then complete the controller combat/targeting section and measurable acceptance criteria. Recommendation to start directly in 3D remains in chat until agreed.
+- **Next task:** Resolve camera distance/orbit and controller combat/targeting together before defining measurable acceptance criteria. Fixed orientation and orthographic projection were recommendations only. Valheim is the confirmed visual reference; lower-cost lighting should support target hardware. No camera approach or prototype implementation path is selected.
 
 ## Organization findings
 
@@ -21,7 +21,7 @@
 
 ## Persistent audit counter
 
-- **Combined commits counted through this update: 5** (three original wiki commits, organization, and this design-record update; no code commits exist at inspection).
+- **Combined commits counted through this update: 6** (three original wiki commits, organization, initial prototype decisions, and this visual-reference update; no code commits exist at inspection).
 - **Last comprehensive audit:** No prior audit record found. Count conservatively from the beginning of available history.
-- **Next comprehensive audit:** Combined commit 10, after five further wiki/code commits. Update this record with each project commit; count status-only commits too.
-- **Resume procedure:** Read this status, relevant wiki pages, and repository instructions; compare both Git histories against the latest recorded wiki update (identified by its message, “Record agreed Prototype 0.1 purpose and presentation direction”) to include any intervening commits. Review each change and affected documentation before committing.
+- **Next comprehensive audit:** Combined commit 10, after four further wiki/code commits. Update this record with each project commit; count status-only commits too.
+- **Resume procedure:** Read this status, relevant wiki pages, and repository instructions; compare both Git histories against the latest recorded wiki update (identified by its message, “Clarify Valheim visual reference and lighting scope”) to include any intervening commits. Review each change and affected documentation before committing.

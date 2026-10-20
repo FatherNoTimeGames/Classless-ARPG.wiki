@@ -501,7 +501,7 @@ Potential interface approaches include radial menus, shortcut layers, and contex
 
 The game should use a readable, performance-conscious dark fantasy presentation.
 
-**Confirmed visual direction:** Low-poly 3D with pixel textures and an elevated camera. Specific art treatment and camera behavior remain to be designed. See [Prototype 0.1](Prototype-0.1) for the conditional permission concerning early prototype presentation.
+**Confirmed visual direction:** Low-poly 3D with pixel textures and an elevated camera. Valheim is the visual reference for low-poly forms and pixel textures; reproducing its lighting techniques is not a requirement. Lighting should be simplified or adapted for the target hardware. Specific art treatment and camera behavior remain to be designed. See [Prototype 0.1](Prototype-0.1) for the conditional permission concerning early prototype presentation.
 
 Priorities:
 
