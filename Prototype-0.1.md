@@ -154,11 +154,17 @@ This is retention for one cast, not persistent enemy lock-on between casts. It d
 
 After a projectile is released, another enemy entering its path can intercept it and receive its projectile hit. The original selected enemy is not a guaranteed hit recipient. An intervening enemy does not silently replace the selected target; interception is determined by projectile collision.
 
-Selecting a target therefore does not authorize a projectile to ignore other enemies in its path. Whether a projectile homes, pierces, chains, or continues after a hit remains Open; no such behavior is implied by target retention or interception.
+Selecting a target therefore does not authorize a projectile to ignore other enemies in its path.
+
+**Confirmed default trajectory direction:** Use light steering/drift toward the selected enemy to reduce repeated misses against moving targets. Ordinary projectile use should not require the player to precisely lead the enemy. This refines the previously unresolved trajectory choice; the proposed strictly straight-flight default was not adopted.
+
+The light correction preserves collision and interception. It does not guarantee that the original selected enemy is hit or authorize switching the selected target in flight. Untargeted directional projectiles can still execute along the intended aim without a selected enemy; this rule does not assign them a new enemy automatically.
+
+**Open:** Steering strength/turn limits and tuning values; projectile speed/lifetime; behavior if the selected enemy becomes invalid after launch; stronger homing variants; terrain interactions; piercing/chaining; and post-hit continuation. No first-hit stopping rule or terrain-blocking default has yet been approved.
 
 ![Projectile interception after release](diagrams/projectile-interception.svg)
 
-*Target selection expresses intent; an intervening enemy can receive the actual hit. Trajectory and post-hit continuation still require design. [Zoomable SVG](diagrams/projectile-interception.svg) · [Editable Graphviz source](diagrams/projectile-interception.dot).*
+*Default projectiles lightly drift toward their selected enemy, while collision still permits interception by another enemy. Steering tuning and post-hit continuation remain Open. [Zoomable SVG](diagrams/projectile-interception.svg) · [Editable Graphviz source](diagrams/projectile-interception.dot).*
 
 ### Required behavior checks
 
@@ -167,6 +173,8 @@ These are design expectations for future validation, not executed gameplay tests
 - Beginning a target-required cast selects its target; a newly better-aligned enemy does not silently replace it during that cast.
 - If the selected target becomes invalid before release, the cast finishes with no ability effects and no normal resource/cooldown refund.
 - An enemy entering a released projectile's path can intercept the hit even when a different enemy was originally selected.
+- With a selected moving enemy, a default projectile lightly corrects its flight so ordinary use does not require precise player leading; assess the strength during gameplay testing.
+- Light correction preserves collision with intervening enemies rather than guaranteeing arrival at the selected enemy.
 - A directional attack without an assisted target still executes along the intended direction; target-required cast validation does not suppress all untargeted projectiles.
 
 ## Utility and buff exploration
