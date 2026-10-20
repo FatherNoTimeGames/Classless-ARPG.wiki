@@ -72,9 +72,9 @@
 <!-- open -->
 <g id="node7" class="node">
 <title>open</title>
-<path fill="#fef3c7" stroke="#b45309" stroke-width="2" d="M592,-68C592,-68 178,-68 178,-68 172,-68 166,-62 166,-56 166,-56 166,-12 166,-12 166,-6 172,0 178,0 178,0 592,0 592,0 598,0 604,-6 604,-12 604,-12 604,-56 604,-56 604,-62 598,-68 592,-68"/>
-<text text-anchor="middle" x="385" y="-40" font-family="DejaVu Sans" font-size="20.00">OPEN: Commitment / validation timing</text>
-<text text-anchor="middle" x="385" y="-18" font-family="DejaVu Sans" font-size="20.00">Target loss / exact feedback presentation</text>
+<path fill="#fef3c7" stroke="#b45309" stroke-width="2" d="M629.5,-68C629.5,-68 140.5,-68 140.5,-68 134.5,-68 128.5,-62 128.5,-56 128.5,-56 128.5,-12 128.5,-12 128.5,-6 134.5,0 140.5,0 140.5,0 629.5,0 629.5,0 635.5,0 641.5,-6 641.5,-12 641.5,-12 641.5,-56 641.5,-56 641.5,-62 635.5,-68 629.5,-68"/>
+<text text-anchor="middle" x="385" y="-40" font-family="DejaVu Sans" font-size="20.00">OPEN: Resource / cooldown commitment timing</text>
+<text text-anchor="middle" x="385" y="-18" font-family="DejaVu Sans" font-size="20.00">Validity conditions / exact feedback presentation</text>
 </g>
 <!-- execute&#45;&gt;open -->
 <g id="edge6" class="edge">

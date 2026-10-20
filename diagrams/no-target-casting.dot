@@ -8,7 +8,7 @@ digraph NoTarget {
  execute [label="Execute along intended aim\nAttack can miss\nNormal resource cost + cooldown", fillcolor="#dbeafe"];
  animate [label="Play cast animation\nSpend resource cost + normal cooldown", fillcolor="#ede9fe"];
  no_effect [label="No ability effects\nGive distinct no-effect feedback", fillcolor="#ede9fe"];
- open [label="OPEN: Commitment / validation timing\nTarget loss / exact feedback presentation", fillcolor="#fef3c7", color="#b45309"];
+ open [label="OPEN: Resource / cooldown commitment timing\nValidity conditions / exact feedback presentation", fillcolor="#fef3c7", color="#b45309"];
  {rank=same; directional; targeted;}
  start -> directional [color="#2563eb"];
  start -> targeted [color="#7c3aed"];

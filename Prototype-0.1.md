@@ -94,7 +94,7 @@ Test gentle target assistance toward an **eligible enemy closest to the intended
 
 The intended direction comes from the existing directional-input priority: held manual aim, otherwise movement-facing aim, otherwise retained facing. This assistance is not tab targeting or an agreement to persistent enemy lock-on.
 
-The baseline establishes selection intent, not guaranteed hits or a complete targeting algorithm. Assistance strength, angular limits, detailed eligibility/obstruction rules, tie-breaking, target retention/switching, and applicability to individual ability types remain Open. No numeric parameters have been agreed.
+The baseline establishes selection intent, not guaranteed hits or a complete targeting algorithm. Assistance strength, angular limits, detailed eligibility/obstruction rules, tie-breaking, between-cast target retention/switching, and applicability to individual ability types remain Open. No numeric parameters have been agreed.
 
 ### Required behavior checks
 
@@ -123,7 +123,7 @@ This rule does not waive other casting requirements. It does not give every abil
 
 **Confirmed feedback requirements:** Clearly indicate the assisted target before casting, including whether an eligible assisted target is available. Give distinct feedback when a target-required cast produces no ability effects. This is presentation feedback, not a substitute gameplay effect or a refund. Exact markers, colors, text, sounds, and other presentation choices remain Open.
 
-**Open:** Resource/cooldown commitment timing; target-selection/validation timing; behavior when a target becomes invalid during a cast; and exact feedback presentation. No cast-start or cast-completion snapshot rule is implied here.
+**Open:** Resource/cooldown commitment timing, detailed target-validity conditions, and exact feedback presentation. Target selection and pre-release validation follow the confirmed rule below.
 
 ### Required behavior checks
 
@@ -137,6 +137,37 @@ These describe agreed behavior for future validation; no gameplay implementation
 ![Casting without an eligible target](diagrams/no-target-casting.svg)
 
 *The branches distinguish a directional attack executing into empty space from a target-required cast producing no effects. Normal cooldown/resource costs and feedback requirements are confirmed; exact commitment timing and presentation remain Open. [Zoomable SVG](diagrams/no-target-casting.svg) · [Editable Graphviz source](diagrams/no-target-casting.dot).*
+
+## Cast target retention and projectile interception — Confirmed
+
+### Target-required cast-time abilities
+
+Select the intended target when casting begins and retain that target for the cast. Revalidate the selected target before releasing the ability effects. If the selected target has become invalid, the cast finishes without ability effects and without refunding its normal resource or cooldown costs. Do not silently select a different enemy during the cast.
+
+This is retention for one cast, not persistent enemy lock-on between casts. It does not override the separate rule allowing directional attacks to execute along aim without an assisted enemy. Detailed validity conditions and exact resource/cooldown commitment timing remain Open.
+
+![Cast target retention and pre-release validation](diagrams/cast-target-retention.svg)
+
+*The selected target is retained for the cast. Invalidity before release produces no effects and no refund; it does not silently redirect the cast to another enemy. [Zoomable SVG](diagrams/cast-target-retention.svg) · [Editable Graphviz source](diagrams/cast-target-retention.dot).*
+
+### Projectile interception
+
+After a projectile is released, another enemy entering its path can intercept it and receive its projectile hit. The original selected enemy is not a guaranteed hit recipient. An intervening enemy does not silently replace the selected target; interception is determined by projectile collision.
+
+Selecting a target therefore does not authorize a projectile to ignore other enemies in its path. Whether a projectile homes, pierces, chains, or continues after a hit remains Open; no such behavior is implied by target retention or interception.
+
+![Projectile interception after release](diagrams/projectile-interception.svg)
+
+*Target selection expresses intent; an intervening enemy can receive the actual hit. Trajectory and post-hit continuation still require design. [Zoomable SVG](diagrams/projectile-interception.svg) · [Editable Graphviz source](diagrams/projectile-interception.dot).*
+
+### Required behavior checks
+
+These are design expectations for future validation, not executed gameplay tests:
+
+- Beginning a target-required cast selects its target; a newly better-aligned enemy does not silently replace it during that cast.
+- If the selected target becomes invalid before release, the cast finishes with no ability effects and no normal resource/cooldown refund.
+- An enemy entering a released projectile's path can intercept the hit even when a different enemy was originally selected.
+- A directional attack without an assisted target still executes along the intended direction; target-required cast validation does not suppress all untargeted projectiles.
 
 ## Utility and buff exploration
 

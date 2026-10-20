@@ -6,7 +6,7 @@ digraph Assistance {
  ability [label="Ability eligibility\nand range", fillcolor="#ede9fe"];
  candidates [label="Eligible enemy candidates\nwithin ability range", fillcolor="#ede9fe"];
  preference [label="Favor candidate closest\nto intended aim direction\nProximity alone is not the priority", fillcolor="#dcfce7"];
- open [label="OPEN: Assistance strength and angle limits\nObstructions, ties, retention / switching\nAbility applicability; no-target rule documented separately", fillcolor="#fef3c7", color="#b45309"];
+ open [label="OPEN: Assistance strength and angle limits\nObstructions, ties, between-cast switching\nAbility applicability; no-target rule documented separately", fillcolor="#fef3c7", color="#b45309"];
  ability -> candidates [color="#7c3aed"];
  direction -> preference [label="directional intent", color="#2563eb"];
  candidates -> preference [label="candidate set", color="#7c3aed"];

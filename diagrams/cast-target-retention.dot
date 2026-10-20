@@ -1,0 +1,15 @@
+digraph CastTarget {
+ graph [rankdir=TB, bgcolor="#f8fafc", pad="0.45", nodesep="0.55", ranksep="0.65", fontname="DejaVu Sans", fontsize=25, labelloc=t, label="Target-required cast-time ability — Confirmed\nNo silent target switching during the cast"];
+ node [shape=box, style="rounded,filled", fontname="DejaVu Sans", fontsize=20, margin="0.22,0.16", color="#334155", penwidth=2];
+ edge [fontname="DejaVu Sans", fontsize=17, penwidth=2, arrowsize=0.9];
+ select [label="Cast begins with selected target\nRetain that target for this cast", fillcolor="#dbeafe"];
+ valid [shape=diamond, style=filled, label="Selected target valid\nbefore effect release?", fillcolor="#ede9fe"];
+ release [label="Release ability effects\nProjectiles still use collision", fillcolor="#dcfce7"];
+ lost [label="Finish cast with no ability effects\nNo normal resource / cooldown refund", fillcolor="#fee2e2"];
+ note [label="OPEN: Detailed validity conditions\nExact cost / cooldown commitment timing", fillcolor="#fef3c7", color="#b45309"];
+ select -> valid;
+ valid -> release [label="yes", color="#15803d"];
+ valid -> lost [label="no", color="#b91c1c"];
+ release -> note [style=dashed, dir=none, color="#b45309"];
+ lost -> note [style=dashed, dir=none, color="#b45309"];
+}

@@ -22,6 +22,7 @@ The wiki is the authoritative design reference. Start with the [Game Design Over
   - [Ability access](Game-Design-Overview#45-ability-access)
     - [Directional target assistance](Prototype-0.1#directional-target-assistance--testing-baseline)
     - [Casting without an eligible target](Prototype-0.1#casting-without-an-eligible-target--confirmed)
+    - [Cast targets and projectile interception](Prototype-0.1#cast-target-retention-and-projectile-interception--confirmed)
 - [Resource system](Game-Design-Overview#5-resource-system)
   - [Early healing](Game-Design-Overview#51-early-healing)
 - [Character progression](Game-Design-Overview#6-character-progression)

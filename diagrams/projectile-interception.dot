@@ -1,0 +1,14 @@
+digraph Interception {
+ graph [rankdir=TB, bgcolor="#f8fafc", pad="0.45", nodesep="0.55", ranksep="0.65", fontname="DejaVu Sans", fontsize=25, labelloc=t, label="Projectile interception — Confirmed\nSelected target and actual hit recipient are separate"];
+ node [shape=box, style="rounded,filled", fontname="DejaVu Sans", fontsize=20, margin="0.22,0.16", color="#334155", penwidth=2];
+ edge [fontname="DejaVu Sans", fontsize=17, penwidth=2, arrowsize=0.9];
+ selected [label="Enemy A was the selected target\nA is not a guaranteed hit recipient", fillcolor="#dbeafe"];
+ projectile [label="Projectile is released\nand travels through the world", fillcolor="#ede9fe"];
+ intervene [label="Enemy B enters the projectile path", fillcolor="#fee2e2"];
+ impact [label="B can intercept and receive the hit\nCollision does not reassign the cast target", fillcolor="#dcfce7"];
+ open [label="OPEN: Trajectory / homing\nPiercing / chaining / post-hit continuation", fillcolor="#fef3c7", color="#b45309"];
+ selected -> projectile [label="intended target", color="#2563eb"];
+ projectile -> intervene [color="#7c3aed"];
+ intervene -> impact [label="interception", color="#b91c1c"];
+ impact -> open [style=dashed, dir=none, color="#b45309"];
+}
