@@ -218,7 +218,7 @@ The interface must accommodate characters with many learned abilities without be
 
 Because controller gameplay is the primary target, unrestricted ability access must work effectively on Steam Deck from the first playable prototype. Controller accessibility is a core gameplay requirement, not a late-stage polish feature. The exact interface design remains open.
 
-**Testing Baseline — directional aiming:** Attacks face the movement direction by default. Right-stick aiming overrides that direction, and releasing the right stick retains the chosen aim so the player can press a face-button ability without maintaining stick pressure. The rule for returning from manual aim to movement-facing aim remains open. This agreement does not select sticky targeting, enemy lock-on, autoattack activation, dash direction, or ground-target placement rules. See [Prototype 0.1 targeting](Prototype-0.1#directional-aiming--testing-baseline).
+**Testing Baseline — directional aiming:** Held directional aim (right stick by default) takes priority over movement-facing attacks, allowing the character to strafe while moving. When aim input is released, any ongoing or subsequent movement restores movement-facing attacks. If neither aim nor movement is active, retain the last facing direction. **Confirmed remapping requirement:** Preserve simultaneous independent aiming and movement when players remap controls; strafing must not depend on a particular physical button or stick assignment. Enemy-selection assistance, autoattack activation, dash direction, and ground-target placement remain separate design questions. See [Prototype 0.1 targeting](Prototype-0.1#directional-aiming--testing-baseline).
 
 **Testing Baseline — shortcut layout:** Two dedicated, unmodified face-button ability shortcuts plus four face-button shortcuts accessed with a modifier provide six talent-acquired ability shortcuts. Autoattack and dash are separate baseline capabilities; their bindings have not been selected. The overall balance target remains 6–8 talent-acquired actives. Trigger-based shortcuts and a corresponding balance adjustment may be explored later; they are not yet a selected binding layout. See [Prototype 0.1](Prototype-0.1#controller-shortcuts--testing-baseline).
 
@@ -418,7 +418,6 @@ Favor reusable mechanical rules over individually scripted combinations.
 
 The user cited Orzerk's passive in Palworld as an example motivating this concern. Its precise mechanic has not been established here; the reference does not authorize copying it or assert a particular balance finding about Palworld.
 
-
 ---
 
 # 8. Talent Interface
@@ -492,7 +491,7 @@ The game should be designed first for Steam Deck, modest desktop and laptop hard
 
 Steam Deck's 1280 × 800 display is the primary handheld readability reference. Performance goals should favor stable, responsive gameplay.
 
-A 60 FPS target with a stable 30 FPS fallback is a **proposed performance baseline**, subject to testing.
+**Open proposal, not an agreed Testing Baseline:** A 60 FPS target with a stable 30 FPS fallback remains subject to discussion and testing.
 
 ### Secondary: Keyboard and Mouse
 
@@ -981,7 +980,7 @@ The following remain unresolved:
 - Specific low-poly 3D art treatment, pixel-texture specifications, and rendering approach.
 - Character level cap.
 - **Final talent-point award rate and timing (provisional baseline: one point per level starting at level 2).**
-- **Whether unspent talent points can be banked freely (provisional baseline: yes, after satisfying the first-active requirement).**
+- **Whether unspent talent points can be banked freely (provisional baseline: yes, subject to the first-active selection gate in Section 6.2).**
 - Exact ability and talent counts.
 - Damage and defensive formulas.
 - Autoattack targeting.
@@ -993,7 +992,7 @@ The following remain unresolved:
 - Character save system.
 - Combat pause behavior.
 - Respecialization restrictions.
-- Prototype milestone scopes.
+- Detailed Prototype 0.1 mechanics and acceptance criteria; its purpose and initial scope are agreed. Later prototype milestone scopes remain open.
 - Alpha and Beta acceptance criteria.
 - Final Free Mode 1.0 content requirements.
 - Future Draft Mode acquisition rules.

@@ -1,20 +1,18 @@
 digraph Aiming {
- graph [rankdir=TB, bgcolor="#f8fafc", pad="0.5", nodesep="0.65", ranksep="0.7", fontname="DejaVu Sans", fontsize=26, labelloc=t, label="Directional aiming — Testing Baseline\nDirection selection only; no targeting assistance selected"];
- node [shape=box, style="rounded,filled", fontname="DejaVu Sans", fontsize=21, margin="0.24,0.18", color="#334155", penwidth=2];
- edge [fontname="DejaVu Sans", fontsize=18, penwidth=2, arrowsize=0.9];
- movement [label="Movement direction", fillcolor="#dbeafe"];
- facing [label="Default attack direction\nMovement-facing", fillcolor="#dbeafe"];
- stick [label="Right-stick aim input", fillcolor="#ede9fe"];
- manual [label="Manual aim overrides\nmovement-facing direction", fillcolor="#ede9fe"];
- retained [label="Right stick released\nChosen aim is retained", fillcolor="#ede9fe"];
- result [label="Resolved attack direction\nPlayer can press an ability button", fillcolor="#dcfce7"];
- open [label="OPEN: When does manual aim\nreturn to movement-facing?\nNo reset rule selected", fillcolor="#fef3c7", color="#b45309"];
- {rank=same; movement; stick;}
- movement -> facing [color="#2563eb"];
- facing -> result [label="default", color="#2563eb"];
- stick -> manual [color="#7c3aed"];
- manual -> result [label="override", color="#7c3aed"];
- manual -> retained [label="release stick", color="#7c3aed"];
- retained -> result [label="retain aim", color="#7c3aed"];
- open -> retained [style=dashed, dir=none, color="#b45309", constraint=false];
+ graph [rankdir=TB, bgcolor="#f8fafc", pad="0.45", nodesep="0.5", ranksep="0.6", fontname="DejaVu Sans", fontsize=25, labelloc=t, label="Directional aiming — Testing Baseline\nAim input takes priority; physical bindings can be remapped"];
+ node [shape=box, style="rounded,filled", fontname="DejaVu Sans", fontsize=20, margin="0.22,0.15", color="#334155", penwidth=2];
+ edge [fontname="DejaVu Sans", fontsize=17, penwidth=2, arrowsize=0.9];
+ aim [shape=diamond, style=filled, label="Directional aim\ninput held?", fillcolor="#ede9fe"];
+ manual [label="Use held aim direction\nMovement can strafe", fillcolor="#ede9fe"];
+ movement [shape=diamond, style=filled, label="Movement\ninput active?", fillcolor="#dbeafe"];
+ facing [label="Use movement direction\nRestores movement-facing attacks", fillcolor="#dbeafe"];
+ retained [label="Retain last facing\nBoth inputs inactive", fillcolor="#e2e8f0"];
+ result [label="Resolved attack direction\nEnemy selection remains a separate design question", fillcolor="#dcfce7"];
+ aim -> manual [label="yes", color="#7c3aed"];
+ aim -> movement [label="no / aim released", color="#2563eb"];
+ movement -> facing [label="yes", color="#2563eb"];
+ movement -> retained [label="no", color="#64748b"];
+ manual -> result [color="#7c3aed"];
+ facing -> result [color="#2563eb"];
+ retained -> result [color="#64748b"];
 }

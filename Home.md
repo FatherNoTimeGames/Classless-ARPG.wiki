@@ -62,6 +62,7 @@ The wiki is the authoritative design reference. Start with the [Game Design Over
 - [Development lifecycle](Game-Design-Overview#17-development-lifecycle)
   - [Prototype 0.1](Prototype-0.1)
 - [Project Status](Project-Status)
+  - [Wiki audit 001 — combined commit 10](Wiki-Audit-001)
 - [Collaborative design workflow](Game-Design-Overview#15-collaborative-design-workflow)
   - [Decision states](Game-Design-Overview#154-decision-states)
 - [Wiki organization and maintenance](Game-Design-Overview#16-wiki-organization-and-maintenance)

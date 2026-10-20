@@ -62,15 +62,31 @@ Specific button assignments, modifier behavior, enemy/ground targeting, and acce
 
 ## Directional aiming — Testing Baseline
 
-- Attacks use movement-facing direction by default.
-- Right-stick aiming overrides the movement-facing direction.
-- Releasing the right stick retains the chosen aim, allowing the thumb to move to a face-button ability without maintaining stick pressure.
+Direction selection follows this priority:
 
-This accepts the proposed movement-facing default with a right-stick override. The return/reset rule after manual aiming still needs discussion. Enemy-selection assistance, sticky targeting, autoattack activation, dash direction, and ground-target placement are not settled by this baseline.
+1. **Aim input held:** Use the held aim direction, even while moving. Movement can therefore strafe without turning attacks toward travel.
+2. **No aim input, movement active:** Use movement-facing attacks. Releasing aim while already moving restores movement-facing attacks; a new movement press is not required.
+3. **Neither input active:** Retain the last facing direction. A stationary player can release aim and press a face-button ability without maintaining stick pressure.
 
-![Directional aiming baseline and unresolved reset rule](diagrams/directional-aiming.svg)
+Right-stick direction is the default manual aim input. **Confirmed:** Remapping must preserve independent, simultaneous movement and directional aim, including strafing. This behavior belongs to the input actions, not to a hardcoded physical stick/button combination. Exact bindings and deadzones remain to be designed.
 
-*Blue paths show movement-facing aim; purple paths show manual aim and retention. The amber note identifies an unresolved rule, not an implemented transition. This diagram describes direction selection only, not hit detection or enemy selection. [Zoomable SVG](diagrams/directional-aiming.svg) · [Editable Graphviz source](diagrams/directional-aiming.dot).*
+Enemy-selection assistance, sticky targeting, autoattack activation, dash direction, and ground-target placement are not settled by this directional baseline.
+
+### Required behavior checks
+
+These checks describe the agreed design; they have not been executed in a game implementation.
+
+| Input situation | Expected attack direction |
+|---|---|
+| Move without manual aim | Movement direction |
+| Hold aim in a different direction while moving | Held aim direction; movement can strafe |
+| Release aim while still moving | Movement direction |
+| Aim while stationary, then release aim without moving | Retained facing direction |
+| Remap aim and movement to other supported bindings, then hold both | Same independent aim/movement priority and strafing behavior |
+
+![Directional aiming priority and strafing](diagrams/directional-aiming.svg)
+
+*Purple shows held manual aim; blue shows movement-facing fallback; grey shows retained facing when both inputs are inactive. Held aim has priority over movement, including after remapping. This diagram describes direction selection only, not hit detection or enemy selection. [Zoomable SVG](diagrams/directional-aiming.svg) · [Editable Graphviz source](diagrams/directional-aiming.dot).*
 
 ## Utility and buff exploration
 
