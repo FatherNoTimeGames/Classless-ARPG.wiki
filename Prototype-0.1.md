@@ -28,9 +28,21 @@ This is a usability test fixture, not a new progression rule or a requirement to
 
 ## Presentation direction — Confirmed
 
-The intended game presentation is low-poly 3D with pixel textures and an elevated camera. Valheim is the visual inspiration; its lighting techniques need not be reproduced, and lower-cost lighting is preferred for the target hardware. A close third-person camera is being considered in discussion; no fixed-orientation, orthographic, or third-person camera has been selected. Preserve the existing requirements for readable combat, dark fantasy presentation, and performance on Steam Deck and low-spec PC.
+The intended game presentation is low-poly 3D with pixel textures and an elevated camera. Valheim is the visual inspiration; its lighting techniques need not be reproduced, and lower-cost lighting is preferred for the target hardware. The current camera testing baseline is recorded below; it is provisional rather than a final release commitment. Preserve the existing requirements for readable combat, dark fantasy presentation, and performance on Steam Deck and low-spec PC.
 
-The user conditionally permits an early 2D top-down prototype if transitioning to the intended 3D presentation would be easy. No 2D implementation path has been selected. Prototype implementation approach and exact camera behavior still require agreement; this page does not establish an orthographic or perspective projection.
+The user conditionally permits an early 2D top-down prototype if transitioning to the intended 3D presentation would be easy. No 2D implementation path has been selected. The orthographic camera baseline does not settle every camera detail or independently select an early 2D implementation path.
+
+## Camera — Testing Baseline
+
+Use an elevated, fixed-orientation orthographic camera for now. This replaces the previously unresolved choice of camera orientation and projection for prototype testing, while remaining revisable after evaluation.
+
+Camera angle, view size, follow behavior, and aiming controls have not been agreed. Do not infer a stationary world-space camera, a specific controller mapping, or a targeting mechanic from fixed orientation.
+
+## Typical active-ability count — Testing Baseline
+
+A typical synergy-focused build should have fewer than 10 active abilities, with investment distributed between active abilities and passives and interactions made understandable through the tag system.
+
+This is a provisional expectation for build design, not a maximum learned/equipped ability count. Every learned active remains accessible. The larger-toolkit stress test remains required, including builds beyond the typical count. No final character level cap or talent-point budget follows from this baseline; whether baseline starting capabilities count toward the metric still requires clarification.
 
 ## Deferred from this milestone
 

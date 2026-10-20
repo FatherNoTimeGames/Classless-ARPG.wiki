@@ -130,7 +130,7 @@ Combat is real-time, deliberate, and manually controlled. The intended feel comb
 
 Characteristics:
 
-- Elevated camera over a 3D world; exact camera behavior remains to be designed.
+- Elevated camera over a 3D world. **Testing Baseline:** Fixed orientation and orthographic projection; exact framing and follow behavior remain to be designed.
 - Direct character movement.
 - Manual ability activation.
 - No tab targeting.
@@ -192,6 +192,10 @@ Attack eligibility may depend on damage type, attack properties, and equipment. 
 There is no small fixed limit on the number of active abilities a character may use.
 
 **Every learned active ability must remain accessible during gameplay.**
+
+**Testing Baseline — typical build size:** A typical synergy-focused build should have fewer than 10 active abilities, with talent investment shared between actives and passives. Tag-based interactions should help players identify coherent combinations. This is a provisional build-design expectation, not a hard acquisition limit, an equipped-ability cap, or a restriction on using learned abilities. It does not establish a final level cap, point budget, or endless progression. The counting convention for baseline starting capabilities has not yet been agreed.
+
+Controller usability must still be tested with unusually active-heavy builds; the typical-build baseline does not replace the larger-toolkit [Prototype 0.1 stress test](Prototype-0.1#ability-access-stress-test--confirmed).
 
 Action bars, radial menus, and other interfaces are methods of accessing abilities, not restrictions on which abilities are available.
 
@@ -501,7 +505,7 @@ Potential interface approaches include radial menus, shortcut layers, and contex
 
 The game should use a readable, performance-conscious dark fantasy presentation.
 
-**Confirmed visual direction:** Low-poly 3D with pixel textures and an elevated camera. Valheim is the visual reference for low-poly forms and pixel textures; reproducing its lighting techniques is not a requirement. Lighting should be simplified or adapted for the target hardware. Specific art treatment and camera behavior remain to be designed. See [Prototype 0.1](Prototype-0.1) for the conditional permission concerning early prototype presentation.
+**Confirmed visual direction:** Low-poly 3D with pixel textures and an elevated camera. Valheim is the visual reference for low-poly forms and pixel textures; reproducing its lighting techniques is not a requirement. Lighting should be simplified or adapted for the target hardware. **Testing Baseline:** Use a fixed-orientation orthographic camera for now. Specific art treatment, camera framing, and follow behavior remain to be designed. See [Prototype 0.1](Prototype-0.1) for the conditional permission concerning early prototype presentation.
 
 Priorities:
 
@@ -954,7 +958,7 @@ The agreed initial purpose and scope are recorded in [Prototype 0.1](Prototype-0
 
 The following remain unresolved:
 
-- Exact elevated-camera behavior and projection.
+- Exact elevated-camera framing and follow behavior; fixed orientation and orthographic projection are the current testing baseline.
 - Specific low-poly 3D art treatment, pixel-texture specifications, and rendering approach.
 - Character level cap.
 - **Final talent-point award rate and timing (provisional baseline: one point per level starting at level 2).**
