@@ -1,412 +1,1132 @@
-<h1>Game Design Overview</h1>
-<p><strong>Project:</strong> Untitled Classless Action RPG<br />
-<strong>Genre:</strong> Single-player, classless action RPG<br />
-<strong>Platform:</strong> Web browser (mobile, tablet, desktop)<br />
-<strong>Primary Inspiration:</strong> Project Ascension (World of Warcraft)<br />
-<strong>Development Priority:</strong> Free Mode, followed by Draft Mode<br />
-<strong>Status:</strong> Early design</p>
-<hr />
-<h2>1. Game Vision</h2>
-<p>Create a relatively small action RPG centered on the freedom to discover, assemble, and play unusual character builds.</p>
-<p>The game's primary attraction is its classless progression system. Players can combine active abilities, passive talents, equipment, and combat mechanics without traditional class restrictions.</p>
-<p>Unlike conventional class-based RPGs, character identity emerges from the player's choices rather than a predefined class.</p>
-<p>The game should prioritize:</p>
-<ul>
-<li>Meaningful build diversity and experimentation.</li>
-<li>Interesting mechanical interactions between abilities.</li>
-<li>Active, satisfying combat that rewards understanding a build.</li>
-<li>Accessible character progression without sacrificing depth.</li>
-<li>High content variety relative to the game's overall scope.</li>
-<li>Minimal filler, unnecessary complexity, and repetitive progression.</li>
-</ul>
-<p><strong>Core design philosophy:</strong> Every talent point should provide something meaningful, rather than merely serving as a prerequisite for something interesting.</p>
-<p>The game is intended to be a complete, enjoyable single-player experience rather than a technical demonstration or a large-scale RPG.</p>
-<h2>2. Core Gameplay Loop</h2>
-<ol>
-<li>Build or modify a character using the classless progression system.</li>
-<li>Enter combat encounters and actively control the character.</li>
-<li>Defeat enemies, gain experience, and collect rewards.</li>
-<li>Level up and acquire new abilities or talents.</li>
-<li>Experiment with new combinations and combat strategies.</li>
-<li>Continue progressing, refining, or rebuilding the character.</li>
-</ol>
-<p>The emphasis is on discovering what different builds can do and experiencing those differences directly through gameplay.</p>
-<p>The game should provide sufficient combat variety to meaningfully test offensive, defensive, hybrid, and unconventional builds.</p>
-<h2>3. Game Modes</h2>
-<h3>3.1 Free Mode</h3>
-<p><strong>Primary development priority.</strong></p>
-<p>Free Mode allows players to select freely from all eligible abilities and talents as they progress.</p>
-<p>Features:</p>
-<ul>
-<li>No traditional character classes.</li>
-<li>Full access to eligible talents across disciplines.</li>
-<li>Character-level progression.</li>
-<li>Free respecialization.</li>
-<li>Persistent character progression.</li>
-<li>Freedom to experiment with unusual combinations.</li>
-</ul>
-<p>Free Mode should be the foundation of the game.</p>
-<h3>3.2 Draft Mode</h3>
-<p><strong>Planned future mode. Not part of initial development.</strong></p>
-<p>Draft Mode uses the same character-building and combat systems but changes how abilities and talents are acquired.</p>
-<p>Instead of unrestricted selection, players choose from randomized offerings.</p>
-<p>Design goals:</p>
-<ul>
-<li>Encourage experimentation with unfamiliar combinations.</li>
-<li>Reward adaptation and creative buildcrafting.</li>
-<li>Maintain the same combat mechanics and character rules as Free Mode.</li>
-<li>Avoid duplicating ability, talent, equipment, or combat implementations.</li>
-</ul>
-<p><strong>Architecture requirement:</strong> Build the progression system so Free Mode and Draft Mode can use different selection methods without changing how acquired abilities function.</p>
-<h2>4. Combat System</h2>
-<h3>4.1 Combat Style</h3>
-<p>Combat is real-time, deliberate, and manually controlled.</p>
-<p>The intended feel combines the ability depth of traditional MMORPG combat with slower-paced action RPG movement and positioning.</p>
-<p>Core characteristics:</p>
-<ul>
-<li>Top-down or isometric presentation.</li>
-<li>Direct character movement.</li>
-<li>Manual ability activation.</li>
-<li>No tab targeting.</li>
-<li>Directional, proximity-based, and ground-targeted abilities.</li>
-<li>Cooldowns, cast times, and resource management.</li>
-<li>Enemy attack telegraphs and meaningful positioning.</li>
-<li>Relatively small encounters rather than massive enemy hordes.</li>
-</ul>
-<p>Combat should reward appropriate ability usage, positioning, timing, and knowledge of the character's build.</p>
-<p>The game is not a survivors-like and does not use automatic ability rotations as its primary combat system.</p>
-<h3>4.2 Starting Character</h3>
-<p>At level 1, the character begins with:</p>
-<ul>
-<li>A basic starting weapon.</li>
-<li>A basic autoattack.</li>
-<li>A universal dash ability.</li>
-</ul>
-<p>The opening is intentionally simple, resembling the early progression of Grim Dawn.</p>
-<p>Level 2 should require very little experience, introducing the classless progression system almost immediately.</p>
-<h3>4.3 Dash</h3>
-<p>Dash is a universal movement mechanic available from the beginning.</p>
-<p>Properties:</p>
-<ul>
-<li>Short, rapid movement.</li>
-<li>Invulnerability frames.</li>
-<li>Independent cooldown.</li>
-<li>No mana or energy cost.</li>
-<li>Available to every build.</li>
-</ul>
-<p>Dash is separate from dodge, parry, and block.</p>
-<p>Talents may eventually modify its behavior, but no character should need to invest in talents to obtain the basic dash.</p>
-<h3>4.4 Dodge, Parry, and Block</h3>
-<p>Dodge, parry, and block are statistical defensive mechanics inspired by World of Warcraft.</p>
-<p>Their outcomes are determined through combat calculations rather than dedicated player-controlled dodge, parry, or block buttons.</p>
-<ul>
-<li><strong>Dodge:</strong> Chance to avoid an eligible incoming attack.</li>
-<li><strong>Parry:</strong> Chance to deflect an eligible incoming attack.</li>
-<li><strong>Block:</strong> Chance to mitigate damage from an eligible incoming attack.</li>
-</ul>
-<p>These mechanics are influenced by character stats, equipment, abilities, and passive talents.</p>
-<p>Attack eligibility may vary by damage type and attack properties.</p>
-<p>Dash invulnerability is resolved separately from these defensive statistics.</p>
-<h3>4.5 Ability Access</h3>
-<p>There is no fixed limit of four, six, or any other small number of usable active abilities.</p>
-<p><strong>Every active ability the character learns must remain accessible during gameplay.</strong></p>
-<p>Action bars are interface shortcuts, not restrictions on equipped abilities.</p>
-<p>Potential interface features:</p>
-<ul>
-<li>Multiple customizable action bars.</li>
-<li>Configurable keyboard shortcuts.</li>
-<li>Mobile action-bar switching.</li>
-<li>Complete spellbook access.</li>
-<li>Optional pause-assisted ability selection on mobile.</li>
-</ul>
-<p>The interface must support characters with many active abilities without making combat unnecessarily cumbersome.</p>
-<h2>5. Resource System</h2>
-<p>The game initially uses exactly three character resources.</p>
+Game Design Overview
 
-Resource | Function
--- | --
-Health | Survival, damage, healing, and possible health-cost mechanics
-Mana | Regenerating resource used by appropriate abilities
-Energy | Regenerating resource used by appropriate abilities
+Project: Untitled Classless Action RPG
+Genre: Single-player, classless action RPG
+Engine: Godot 4 / GDScript
+Primary Platform: Steam Deck and low-spec PC
+Control Priority: Controller → Keyboard/Mouse → Mobile
+Primary Inspiration: Project Ascension (World of Warcraft)
+Primary Game Mode: Free Mode
+Development Status: Pre-production / Collaborative Design
+Design Authority: GitHub Wiki
 
+---
 
-<p>Mana and energy are not restricted to particular character archetypes.</p>
-<p>A character may use both resources simultaneously.</p>
-<p>Abilities and talents may interact with resources through generation, consumption, conversion, restoration, or other mechanical effects.</p>
-<p>Additional resource systems such as rage are outside the initial scope.</p>
-<h3>5.1 Early Healing</h3>
-<p>Level 2 ability selections must not include active healing abilities.</p>
-<p>Instead, early survivability is supported by:</p>
-<ul>
-<li>Relatively generous baseline health regeneration.</li>
-<li>Plentiful environmental healing sources.</li>
-<li>Encounter balance that accommodates characters without healing abilities.</li>
-</ul>
-<p>Active healing abilities may become available through later progression.</p>
-<p>The starting experience should not require a particular defensive or healing build.</p>
-<h2>6. Character Progression</h2>
-<h3>6.1 Level-Based Progression</h3>
-<p>The game uses level-based ability and talent acquisition.</p>
-<p>Each level-up grants progression points used to acquire eligible active abilities or passive talents.</p>
-<p>Players select directly from the eligible talent pool rather than relying on random rewards in Free Mode.</p>
-<h3>6.2 Level 2</h3>
-<p>Level 2 is a special introductory level-up.</p>
-<p>Rules:</p>
-<ul>
-<li>Requires very little experience to reach.</li>
-<li>Every available selection is an active ability.</li>
-<li>No active healing abilities are offered.</li>
-<li>Choices may include melee attacks, projectiles, damage-over-time effects, summons, and other suitable abilities.</li>
-<li>Choices must be balanced for early-game effectiveness.</li>
-</ul>
-<p>The first ability selection should immediately begin defining the character's playstyle.</p>
-<p>Abilities with different damage delivery methods should have comparable early-game effectiveness, accounting for their mechanics.</p>
-<p>For example, a damage-over-time ability, direct projectile, and summon should all be viable first selections.</p>
-<h3>6.3 Level 3 and Beyond</h3>
-<p>Starting at level 3, progression uses a unified talent pool.</p>
-<p>Players may select from eligible:</p>
-<ul>
-<li>Active abilities.</li>
-<li>Passive talents.</li>
-<li>Ability modifiers.</li>
-<li>Mechanical interactions and specializations.</li>
-</ul>
-<p>There is no required alternation between active and passive selections.</p>
-<p>Players determine whether to broaden their toolkit or deepen existing synergies.</p>
-<h3>6.4 Respecialization</h3>
-<p>Free Mode supports free respecialization.</p>
-<p>Players should be encouraged to test different builds without permanent penalties for experimentation.</p>
-<p>Respecialization should preserve normal progression constraints and character level.</p>
-<h2>7. Classless Talent System</h2>
-<h3>7.1 Core Philosophy</h3>
-<p>The talent system is the centerpiece of the game.</p>
-<p>It must support substantial mechanical depth without relying on enormous interconnected trees or excessive numerical filler.</p>
-<p>The system should be more approachable than Path of Exile's passive tree while retaining meaningful build diversity.</p>
-<p><strong>No filler talents.</strong></p>
-<p>Every talent should do at least one of the following:</p>
-<ul>
-<li>Grant a new active ability.</li>
-<li>Introduce a new combat mechanic.</li>
-<li>Change the behavior of an existing ability.</li>
-<li>Enable a meaningful interaction between systems.</li>
-<li>Substantially change a character's combat strategy.</li>
-</ul>
-<p>Generic bonuses such as small percentage increases to damage, health, or attributes should not occupy talent selections merely to fill progression space.</p>
-<p>Basic statistical growth should primarily come from character levels and equipment.</p>
-<h3>7.2 Talent Organization</h3>
-<p>Talents are organized into understandable disciplines or categories rather than restrictive character classes.</p>
-<p>Potential disciplines include:</p>
-<ul>
-<li>Martial combat.</li>
-<li>Elemental magic.</li>
-<li>Shadow and damage-over-time effects.</li>
-<li>Holy and restorative magic.</li>
-<li>Summoning.</li>
-<li>Ranged and precision combat.</li>
-</ul>
-<p>These are organizational categories, not class restrictions.</p>
-<p>Players may combine talents from any discipline.</p>
-<h3>7.3 Prerequisites</h3>
-<p>Use minimal, mechanically meaningful prerequisites.</p>
-<p>For example:</p>
-<ul>
-<li>A talent that modifies summoned creatures may require a summon ability.</li>
-<li>A talent that modifies Burning may require a reliable way to apply Burning.</li>
-<li>A talent that changes blocking behavior may require an appropriate blocking mechanic.</li>
-</ul>
-<p>Avoid arbitrary requirements such as spending several points on unrelated numerical bonuses before accessing an interesting ability.</p>
-<p>Favor shallow specialization paths and cross-discipline interactions over rigid talent trees.</p>
-<h3>7.4 Talent Ranks</h3>
-<p>The preferred model is one-point unlocks.</p>
-<p>Most talents should grant their complete mechanical effect immediately.</p>
-<p>Multiple ranks may be used selectively, but additional ranks should introduce meaningful behavioral changes rather than minor numerical improvements.</p>
-<h3>7.5 Systemic Synergies</h3>
-<p>Abilities and talents should interact through shared mechanical properties.</p>
-<p>Examples of interaction categories:</p>
-<ul>
-<li>Damage types.</li>
-<li>Melee and ranged attacks.</li>
-<li>Projectiles.</li>
-<li>Area effects.</li>
-<li>Damage-over-time effects.</li>
-<li>Critical hits.</li>
-<li>Healing.</li>
-<li>Shields.</li>
-<li>Summons.</li>
-<li>Resource generation and consumption.</li>
-<li>Status effects.</li>
-<li>Defensive outcomes.</li>
-<li>Triggered effects.</li>
-</ul>
-<p>Example combinations:</p>
-<ul>
-<li>Melee attacks triggering magical effects.</li>
-<li>Critical hits spreading damage-over-time effects.</li>
-<li>Healing generating offensive effects.</li>
-<li>Summons inheriting selected bonuses.</li>
-<li>Frost interacting with physical attacks.</li>
-<li>Damage-over-time effects triggering explosions.</li>
-<li>Blocking enabling retaliatory damage.</li>
-<li>Resource conversion supporting hybrid builds.</li>
-</ul>
-<p>The game should favor reusable interaction rules over individually scripted combinations.</p>
-<h2>8. Talent Interface</h2>
-<p>The talent interface should prioritize clarity, discoverability, and efficient navigation.</p>
-<p>A searchable, filterable talent library is preferred over a sprawling passive tree.</p>
-<p>Potential features:</p>
-<ul>
-<li>Filtering by active or passive type.</li>
-<li>Filtering by discipline.</li>
-<li>Filtering by damage type.</li>
-<li>Filtering by resource.</li>
-<li>Filtering by status effect or mechanical tag.</li>
-<li>Clear prerequisite information.</li>
-<li>Descriptions of mechanical effects.</li>
-<li>Indicators for learned, eligible, and unavailable talents.</li>
-<li>Highlighting talents that interact with abilities the character already knows.</li>
-</ul>
-<p>Players should be able to understand why a talent is available, what it does, and how it might interact with their current build.</p>
-<p>The interface must remain practical on mobile devices.</p>
-<h2>9. Equipment and Character Stats</h2>
-<p>Equipment contributes to character development alongside abilities and talents.</p>
-<p>Equipment may affect:</p>
-<ul>
-<li>Damage and defense.</li>
-<li>Dodge, parry, and block.</li>
-<li>Resource management.</li>
-<li>Ability effectiveness.</li>
-<li>Status effects.</li>
-<li>Mechanical synergies.</li>
-</ul>
-<p>Equipment should support build diversity without replacing the talent system as the primary progression feature.</p>
-<p>The exact equipment slots, itemization model, and loot system remain undecided.</p>
-<h2>10. Enemies and Encounters</h2>
-<p>Combat encounters should provide meaningful opportunities to test different builds.</p>
-<p>Design priorities:</p>
-<ul>
-<li>Readable enemy behaviors.</li>
-<li>Telegraphs for dangerous attacks.</li>
-<li>Enemies with different offensive and defensive characteristics.</li>
-<li>Encounters that reward positioning and appropriate ability selection.</li>
-<li>Opportunities for melee, ranged, magical, defensive, and hybrid builds to succeed.</li>
-</ul>
-<p>Prefer a smaller number of mechanically distinct enemies over large numbers of nearly identical enemies.</p>
-<p>The exact dungeon structure, enemy roster, boss design, and encounter progression remain undecided.</p>
-<h2>11. Presentation and Controls</h2>
-<h3>11.1 Platform</h3>
-<p>The initial game is browser-based.</p>
-<p>Target platforms:</p>
-<ul>
-<li>Android phones.</li>
-<li>Android tablets.</li>
-<li>Desktop browsers.</li>
-</ul>
-<p>The game should be lightweight and responsive.</p>
-<p>A Progressive Web App may be considered to provide an installable, app-like experience.</p>
-<h3>11.2 Controls</h3>
-<p>Mobile:</p>
-<ul>
-<li>Touch-based movement.</li>
-<li>Accessible ability controls.</li>
-<li>Multiple action bars or equivalent organization.</li>
-<li>Support for many learned abilities.</li>
-</ul>
-<p>Desktop:</p>
-<ul>
-<li>Keyboard movement.</li>
-<li>Mouse aiming or targeting.</li>
-<li>Configurable ability shortcuts.</li>
-<li>Multiple visible action bars where practical.</li>
-</ul>
-<p>Controls must accommodate deliberate action combat without imposing artificial limits on character builds.</p>
-<h3>11.3 Visual Direction</h3>
-<p>A compact dark fantasy presentation is preferred.</p>
-<p>The exact art style is not finalized.</p>
-<p>Priorities include:</p>
-<ul>
-<li>Readable combat.</li>
-<li>Clear ability effects.</li>
-<li>Distinguishable enemies.</li>
-<li>Understandable status effects.</li>
-<li>Performance on mobile hardware.</li>
-</ul>
-<p>Visual complexity should remain appropriate for a relatively small game.</p>
-<h2>12. Development Priorities</h2>
-<p>Development should prioritize systems that support classless buildcrafting.</p>
-<p>Suggested implementation order:</p>
-<ol>
-<li>Character movement, basic autoattack, dash, and defensive calculations.</li>
-<li>Health, mana, and energy.</li>
-<li>Leveling and talent acquisition.</li>
-<li>A small pool of mechanically distinct active abilities.</li>
-<li>Passive talents and shared interaction systems.</li>
-<li>Talent library and free respecialization.</li>
-<li>Enemy encounters and combat balancing.</li>
-<li>Equipment and additional character progression.</li>
-<li>Expanded talent and ability content.</li>
-<li>Interface refinement, performance, and polish.</li>
-<li>Draft Mode after Free Mode is established.</li>
-</ol>
-<p>The architecture should support future expansion without requiring substantial rewrites of existing abilities.</p>
-<h2>13. Scope Management</h2>
-<p>The game should remain relatively small in overall scope.</p>
-<p>Prioritize:</p>
-<ul>
-<li>Ability variety.</li>
-<li>Talent interactions.</li>
-<li>Build experimentation.</li>
-<li>Combat responsiveness.</li>
-<li>Readable progression.</li>
-<li>Replayability.</li>
-</ul>
-<p>Deprioritize:</p>
-<ul>
-<li>Large open worlds.</li>
-<li>Extensive storytelling.</li>
-<li>Complex quest systems.</li>
-<li>Multiplayer and MMO features.</li>
-<li>Large numbers of decorative environments.</li>
-<li>Filler talents and repetitive progression systems.</li>
-</ul>
-<p>A small world with a deep character system is preferable to a large world with shallow character customization.</p>
-<h2>14. Open Design Questions</h2>
-<p>The following remain unresolved and should not be treated as finalized rules:</p>
-<ul>
-<li>Exact camera perspective and art style.</li>
-<li>Character level cap and point distribution.</li>
-<li>Exact number of talents and abilities.</li>
-<li>Detailed damage and defensive formulas.</li>
-<li>Autoattack targeting and weapon behavior.</li>
-<li>Talent acquisition restrictions beyond basic prerequisites.</li>
-<li>Equipment slots, item generation, and loot progression.</li>
-<li>Encounter and dungeon structure.</li>
-<li>Death penalties and failure conditions.</li>
-<li>Character persistence and save slots.</li>
-<li>Whether combat can be paused for ability selection.</li>
-<li>Whether respecialization is permitted during combat.</li>
-<li>Exact Draft Mode offering rules and progression.</li>
-<li>Whether additional game modes will eventually be supported.</li>
-</ul>
-<p>These decisions should be resolved with the overall design philosophy in mind.</p>
-<h2>15. Design Principles</h2>
-<p>The following principles should guide future development:</p>
-<ol>
-<li><strong>Build freedom first.</strong> Avoid arbitrary class restrictions.</li>
-<li><strong>Active gameplay matters.</strong> Players should directly experience their builds.</li>
-<li><strong>No filler talents.</strong> Every selection should be meaningful.</li>
-<li><strong>Accessible depth.</strong> Complexity should come from interactions, not confusing navigation.</li>
-<li><strong>All learned abilities remain usable.</strong> Shortcuts must not become loadout restrictions.</li>
-<li><strong>Experimentation should be encouraged.</strong> Avoid punishing respecialization.</li>
-<li><strong>Systems over exceptions.</strong> Prefer reusable mechanics that naturally create synergies.</li>
-<li><strong>Content over scale.</strong> Expand meaningful character options before expanding the world.</li>
-<li><strong>Free Mode first.</strong> Preserve compatibility with future Draft Mode.</li>
-<li><strong>Small game, deep builds.</strong> Keep production scope controlled without compromising the central experience.</li>
-</ol>
-<hr />
-<h2>16. Project Summary</h2>
-<p>The project is a compact, single-player, browser-based classless action RPG inspired by Project Ascension.</p>
-<p>Players begin with a basic weapon, autoattack, and universal dash. They quickly reach level 2 and select their first active ability. Subsequent levels provide unrestricted choices among eligible active and passive talents.</p>
-<p>Combat is deliberate and manually controlled, combining action RPG positioning with MMORPG-inspired abilities, resources, cooldowns, and defensive statistics.</p>
-<p>The classless talent system emphasizes meaningful abilities, systemic synergies, minimal prerequisites, and freedom to experiment.</p>
-<p>Free Mode provides unrestricted selection from eligible talents and free respecialization. Draft Mode will eventually introduce randomized acquisition using the same underlying character and combat systems.</p>
-<p><strong>The project's defining objective is to deliver the freedom and excitement of discovering unusual character builds in a much smaller, more accessible action RPG.</strong></p>
+1. Game Vision
+
+Create a relatively small, single-player action RPG centered on the freedom to discover, assemble, experiment with, and play unusual character builds.
+
+The game's primary attraction is its classless character progression system. Players combine active abilities, passive talents, equipment, and combat mechanics without traditional class restrictions.
+
+Character identity emerges from the player's choices rather than predefined classes.
+
+The game should offer much of the buildcrafting freedom associated with Project Ascension while remaining considerably smaller, more approachable, and easier to understand.
+
+1.1 Design Priorities
+
+1. Deep and meaningful build diversity.
+2. Interesting interactions between abilities, talents, resources, and equipment.
+3. Active combat that makes different builds satisfying to play.
+4. Accessible progression without sacrificing mechanical depth.
+5. High content variety relative to production scope.
+6. Clear interfaces and readable combat.
+7. Minimal filler, unnecessary complexity, and repetitive progression.
+8. Strong performance on Steam Deck and modest PC hardware.
+9. Systems that are easy to modify, test, expand, and understand.
+
+Core philosophy: Every talent point should provide something meaningful rather than merely serving as a prerequisite for something interesting.
+
+The game should prioritize mechanical depth over world size.
+
+1.2 Scope Philosophy
+
+This is not intended to become a large open-world RPG or MMO.
+
+Prefer:
+
+- A small world with deep character customization.
+- Reusable systems that create emergent interactions.
+- Mechanically distinct abilities and enemies.
+- Compact, repeatable encounters.
+- Experimentation and replayability.
+
+Avoid:
+
+- Large open worlds.
+- Extensive quest systems.
+- Multiplayer infrastructure.
+- Excessive storytelling requirements.
+- Unnecessary production complexity.
+- Filler talents and artificial progression barriers.
+
+The objective is a complete, enjoyable single-player game rather than an indefinitely expanding technical demonstration.
+
+---
+
+2. Core Gameplay Loop
+
+1. Create or continue a character.
+2. Select and customize abilities, talents, and equipment.
+3. Enter combat encounters.
+4. Manually control the character and use their abilities.
+5. Defeat enemies and earn experience and rewards.
+6. Level up and unlock additional build options.
+7. Experiment with combinations and refine the character.
+8. Continue progressing through increasingly demanding encounters.
+
+The emphasis is on discovering what different builds can do and experiencing those differences directly through gameplay.
+
+Combat provides both entertainment and a meaningful testing ground for builds.
+
+---
+
+3. Game Modes
+
+3.1 Free Mode
+
+Primary game mode and the complete scope of the initial 1.0 release.
+
+Free Mode allows players to select freely from all eligible abilities and talents as they progress.
+
+Features:
+
+- No traditional character classes.
+- Access to eligible abilities and talents across disciplines.
+- Level-based progression.
+- Free respecialization.
+- Persistent character progression.
+- Freedom to experiment with unconventional builds.
+
+Free Mode is not considered finished merely because its underlying systems are functional.
+
+Free Mode 1.0 requires a complete, tested, balanced, and polished playable experience.
+
+The exact content requirements for completion will be defined during milestone planning.
+
+3.2 Draft Mode
+
+Deferred until Free Mode 1.0 is finished.
+
+Draft Mode will use the same combat, progression, talent, and equipment systems but change how character-building options are acquired.
+
+Instead of unrestricted selection, players will choose from randomized offerings.
+
+Goals:
+
+- Encourage experimentation.
+- Reward adaptation.
+- Create unusual combinations.
+- Provide an additional replayable experience.
+
+Architectural Requirement
+
+Free Mode and Draft Mode must be able to use the same underlying gameplay systems.
+
+Talent acquisition should be modular enough to support different selection methods without rewriting how acquired abilities function.
+
+Do not implement Draft Mode before Free Mode 1.0 is complete.
+
+Planning for compatibility is permitted; premature development of Draft Mode content or interfaces is not.
+
+---
+
+4. Combat System
+
+4.1 Combat Style
+
+Combat is real-time, deliberate, and manually controlled.
+
+The intended feel combines the mechanical depth of MMORPG abilities with the positioning and responsiveness of an action RPG.
+
+Characteristics:
+
+- Top-down or isometric perspective.
+- Direct character movement.
+- Manual ability activation.
+- No tab targeting.
+- Directional, proximity-based, and ground-targeted abilities.
+- Cooldowns and cast times.
+- Resource management.
+- Enemy attack telegraphs.
+- Meaningful positioning and timing.
+- Relatively small groups of enemies rather than enormous hordes.
+
+The game should reward appropriate ability usage, positioning, timing, and understanding of a character's build.
+
+Combat should be approachable without becoming automatic or mechanically shallow.
+
+4.2 Starting Character
+
+At level 1, every character begins with:
+
+- A basic starting weapon.
+- A basic autoattack.
+- A universal dash ability.
+
+The opening should be intentionally simple, similar to early character progression in Grim Dawn.
+
+Level 2 requires very little experience, introducing the classless progression system almost immediately.
+
+4.3 Universal Dash
+
+Dash is available to every character from level 1.
+
+Properties:
+
+- Short, rapid movement.
+- Invulnerability frames.
+- Independent cooldown.
+- No mana or energy cost.
+- Available regardless of build.
+
+Dash is separate from statistical dodge, parry, and block.
+
+Talents may eventually modify dash behavior, but acquiring the basic dash must never require talent investment.
+
+4.4 Dodge, Parry, and Block
+
+Dodge, parry, and block are statistical defensive mechanics inspired by World of Warcraft.
+
+They are influenced by:
+
+- Character statistics.
+- Equipment.
+- Active abilities.
+- Passive talents.
+- Applicable combat conditions.
+
+Dodge
+
+Provides a chance to avoid eligible incoming attacks.
+
+Parry
+
+Provides a chance to deflect eligible incoming attacks.
+
+Block
+
+Provides a chance to mitigate damage from eligible incoming attacks.
+
+Attack eligibility may depend on damage type, attack properties, and equipment.
+
+These mechanics are separate from dash invulnerability.
+
+Their exact calculations and resolution order remain to be designed.
+
+4.5 Ability Access
+
+There is no small fixed limit on the number of active abilities a character may use.
+
+Every learned active ability must remain accessible during gameplay.
+
+Action bars, radial menus, and other interfaces are methods of accessing abilities, not restrictions on which abilities are available.
+
+Possible solutions include:
+
+- Customizable ability shortcuts.
+- Radial ability menus.
+- Contextual ability groups.
+- Multiple shortcut layers.
+- A complete spellbook or ability library.
+- Controller-friendly ability selection.
+
+The interface must accommodate characters with many learned abilities without becoming cumbersome.
+
+Controller Requirement
+
+Because controller gameplay is the primary target, unrestricted ability access must work effectively on Steam Deck from the first playable prototype.
+
+Controller accessibility is a core gameplay requirement, not a late-stage polish feature.
+
+The exact interface design remains open.
+
+---
+
+5. Resource System
+
+The game initially uses exactly three character resources.
+
+Resource| Function
+Health| Survival, damage, healing, and possible health-cost mechanics
+Mana| Regenerating resource used by applicable abilities
+Energy| Regenerating resource used by applicable abilities
+
+Mana and energy are not restricted to particular character archetypes.
+
+Characters may use both resources simultaneously.
+
+Abilities and talents may interact with resources through:
+
+- Consumption.
+- Regeneration.
+- Restoration.
+- Generation.
+- Conversion.
+- Conditional effects.
+
+Additional resource systems, including rage, are outside the initial scope.
+
+5.1 Early Healing
+
+Level 2 ability selections must not include active healing abilities.
+
+Instead, early survivability is supported by:
+
+- Relatively generous baseline health regeneration.
+- Plentiful environmental healing sources.
+- Encounters balanced for characters without healing abilities.
+
+Active healing abilities may become available through later progression.
+
+The opening experience should not require a particular defensive or healing build.
+
+---
+
+6. Character Progression
+
+6.1 Level-Based Progression
+
+Characters acquire abilities and talents through leveling.
+
+Progression points allow players to select eligible abilities and talents.
+
+Free Mode provides direct selection rather than randomized offerings.
+
+6.2 Level 2
+
+Level 2 is a special introductory level-up.
+
+Rules:
+
+- Requires very little experience.
+- Every available choice is an active ability.
+- No active healing abilities.
+- Melee attacks, projectiles, damage-over-time effects, summons, and other suitable abilities are permitted.
+- Choices must be balanced for early-game effectiveness.
+
+The first selection should immediately begin defining the character's playstyle.
+
+Different damage-delivery methods should be comparably viable.
+
+For example, a projectile, damage-over-time ability, and summon should all be reasonable first choices.
+
+6.3 Level 3 and Beyond
+
+Starting at level 3, players select from a unified pool of eligible talents.
+
+Options may include:
+
+- Active abilities.
+- Passive talents.
+- Ability modifiers.
+- Mechanical interactions.
+- Specializations.
+
+There is no required alternation between active and passive choices.
+
+Players decide whether to expand their toolkit or deepen existing synergies.
+
+6.4 Respecialization
+
+Free Mode supports free respecialization.
+
+Players should be encouraged to experiment without permanent penalties.
+
+Respecialization must preserve normal character progression constraints.
+
+Whether respecialization is allowed during combat remains undecided.
+
+---
+
+7. Classless Talent System
+
+7.1 Philosophy
+
+The classless talent system is the centerpiece of the game.
+
+It should offer substantial mechanical depth without requiring an enormous passive tree or large numbers of numerical filler nodes.
+
+No filler talents.
+
+Every talent should:
+
+- Grant an active ability.
+- Introduce a new mechanic.
+- Meaningfully change an existing ability.
+- Enable an interaction between systems.
+- Substantially change a character's combat strategy.
+
+Generic numerical increases should not occupy talent selections merely to fill progression space.
+
+Basic statistical growth should primarily come from character levels and equipment.
+
+7.2 Talent Organization
+
+Talents should be organized into understandable disciplines or categories.
+
+Potential disciplines include:
+
+- Martial combat.
+- Elemental magic.
+- Shadow and damage-over-time effects.
+- Holy and restorative magic.
+- Summoning.
+- Ranged and precision combat.
+
+These categories are organizational, not restrictive character classes.
+
+Players may combine talents from any discipline.
+
+7.3 Prerequisites
+
+Use minimal, mechanically meaningful prerequisites.
+
+Examples:
+
+- A summon modifier may require a summon ability.
+- A Burning modifier may require a way to apply Burning.
+- A block modifier may require an appropriate blocking mechanic.
+
+Avoid arbitrary prerequisites requiring investment in unrelated numerical bonuses.
+
+Favor shallow specialization and cross-discipline interactions.
+
+7.4 Talent Ranks
+
+The preferred model is one-point unlocks.
+
+Most talents should provide their full mechanical effect immediately.
+
+Additional ranks, where used, should meaningfully change behavior rather than merely increase numerical effectiveness.
+
+7.5 Systemic Synergies
+
+Abilities and talents should interact through shared mechanical properties.
+
+Examples:
+
+- Damage types.
+- Melee and ranged attacks.
+- Projectiles.
+- Area effects.
+- Damage-over-time effects.
+- Critical hits.
+- Healing.
+- Shields.
+- Summons.
+- Resource consumption and restoration.
+- Status effects.
+- Defensive outcomes.
+- Triggered effects.
+
+Possible interactions include:
+
+- Melee attacks triggering magical effects.
+- Critical hits spreading damage-over-time effects.
+- Healing generating offensive effects.
+- Summons inheriting selected bonuses.
+- Frost interacting with physical attacks.
+- Damage-over-time effects triggering explosions.
+- Blocking enabling retaliation.
+- Resource conversion supporting hybrid builds.
+
+Favor reusable mechanical rules over individually scripted combinations.
+
+---
+
+8. Talent Interface
+
+The talent interface should prioritize clarity, discoverability, and efficient navigation.
+
+A searchable, filterable talent library is preferred over an enormous interconnected passive tree.
+
+Potential features:
+
+- Active and passive filters.
+- Discipline filters.
+- Damage type filters.
+- Resource filters.
+- Mechanical tag filters.
+- Clear prerequisites.
+- Learned and eligible talent indicators.
+- Highlighting talents that interact with the current build.
+
+Players should be able to understand what a talent does, why it is available, and how it interacts with existing abilities.
+
+Documentation diagrams do not dictate the game's talent interface.
+
+Network graphs may be used to explain talent interactions during development without requiring the player-facing interface to use a network graph.
+
+---
+
+9. Equipment and Character Statistics
+
+Equipment contributes to character development alongside abilities and talents.
+
+Potential effects include:
+
+- Damage and defense.
+- Dodge, parry, and block.
+- Resource management.
+- Ability effectiveness.
+- Status effects.
+- Mechanical synergies.
+
+Equipment should support build diversity without replacing the talent system as the primary progression feature.
+
+The exact equipment slots, itemization model, and loot system remain undecided.
+
+---
+
+10. Enemies and Encounters
+
+Combat encounters should provide meaningful opportunities to test different builds.
+
+Priorities:
+
+- Readable enemy behaviors.
+- Telegraphs for dangerous attacks.
+- Different offensive and defensive characteristics.
+- Meaningful positioning.
+- Opportunities for melee, ranged, magical, defensive, and hybrid builds.
+- Mechanically distinct enemy types.
+
+Prefer fewer meaningful enemy behaviors over large numbers of nearly identical enemies.
+
+Dungeon structure, enemy roster, bosses, and encounter progression remain undecided.
+
+---
+
+11. Platform, Presentation, and Controls
+
+11.1 Engine
+
+The game will be developed in Godot 4 using GDScript.
+
+Implementation should prioritize maintainability, understandable systems, and compatibility with target hardware.
+
+11.2 Platform Priorities
+
+Primary: Steam Deck and Low-Spec PC
+
+The game should be designed first for:
+
+- Steam Deck.
+- Modest desktop and laptop hardware.
+- Controller-based gameplay.
+
+Steam Deck's 1280 × 800 display is the primary handheld readability reference.
+
+Performance goals should favor stable, responsive gameplay.
+
+A 60 FPS target with a stable 30 FPS fallback is a proposed performance baseline, subject to testing.
+
+Secondary: Keyboard and Mouse
+
+Keyboard and mouse controls should provide complete gameplay functionality.
+
+They should not require a separate combat or progression implementation.
+
+Tertiary: Mobile
+
+Mobile support is a lower priority.
+
+Design choices should avoid unnecessarily preventing future mobile compatibility, but mobile requirements must not compromise the primary controller-first experience.
+
+Mobile browser deployment is not a requirement for the initial release.
+
+11.3 Controller-First Design
+
+Controller support must be considered throughout development.
+
+Important requirements:
+
+- Responsive movement.
+- Practical aiming and targeting.
+- Reliable ability activation.
+- Access to every learned active ability.
+- Navigable menus.
+- Readable combat information.
+- Clear input feedback.
+
+Potential interface approaches include radial menus, shortcut layers, and contextual ability groups.
+
+The final approach remains to be designed and tested.
+
+11.4 Visual Direction
+
+The game should use a readable, performance-conscious dark fantasy presentation.
+
+Exact art style remains undecided.
+
+Priorities:
+
+- Clear silhouettes.
+- Distinguishable enemies.
+- Readable attack telegraphs.
+- Understandable status effects.
+- Legible interface elements.
+- Performance on modest hardware.
+
+Visual complexity should remain appropriate for a relatively small game.
+
+---
+
+12. Technical Architecture Principles
+
+12.1 Modularity
+
+Systems should be modular wherever practical.
+
+Prefer:
+
+- Small components with clear responsibilities.
+- Explicit dependencies.
+- Reusable mechanics.
+- Data-driven configuration.
+- Separation of gameplay logic and presentation.
+- Minimal unnecessary coupling.
+- Readable naming conventions.
+- Straightforward debugging.
+
+Avoid:
+
+- Giant scripts.
+- Hidden dependencies.
+- Excessive inheritance hierarchies.
+- Unnecessary abstractions.
+- Hardcoded values that could reasonably be exposed as editable data.
+- Systems that require unrelated code changes for simple adjustments.
+
+12.2 Artist-Friendly Development
+
+The game's architecture should be understandable and modifiable by someone whose primary background is art rather than programming.
+
+Where practical, use Godot resources, inspector properties, and reusable scenes to expose:
+
+- Damage values.
+- Cooldowns.
+- Resource costs.
+- Status effects.
+- Ability behaviors.
+- Enemy properties.
+- Equipment modifiers.
+- Combat tuning parameters.
+
+The objective is to make meaningful gameplay adjustments possible without editing large amounts of code.
+
+12.3 Implementation Explanations
+
+During implementation, Codex must prioritize:
+
+1. Functional gameplay mechanics.
+2. The user's understanding and ability to maintain them.
+
+These priorities are complementary.
+
+After implementing a system, Codex should explain:
+
+- What the system does in gameplay.
+- How the system works.
+- How its components interact.
+- Where its files and resources are located.
+- How to modify it in Godot.
+- How to test it.
+- Important code behavior and design decisions.
+- Known limitations.
+
+Code explanations should be detailed and educational, especially for non-obvious logic.
+
+Technical explanations must not replace functional testing.
+
+12.4 Data-Driven Design
+
+Abilities, talents, equipment, and enemy definitions should use structured data wherever practical.
+
+Shared tags, events, and mechanical properties should support reusable interactions.
+
+This architecture should accommodate future expansion without requiring substantial rewrites.
+
+12.5 Future Draft Mode Compatibility
+
+The progression architecture should support interchangeable talent-selection methods.
+
+Free Mode uses direct selection.
+
+A future Draft Mode may use randomized offerings.
+
+Both should operate on the same underlying character and gameplay systems.
+
+Do not implement Draft Mode before Free Mode 1.0 is finished.
+
+---
+
+13. Testing and Simulations
+
+13.1 Simulation-Driven Validation
+
+Use lightweight technical experiments and simulations when they help answer design or balance questions.
+
+Potential applications:
+
+- Damage calculations.
+- Defensive probability testing.
+- Resource sustainability.
+- Ability interactions.
+- Enemy encounter outcomes.
+- Build comparisons.
+- Progression pacing.
+- Performance measurements.
+
+13.2 Efficient Testing
+
+Prefer deterministic, reusable tests.
+
+Where appropriate:
+
+- Use fixed random seeds.
+- Run simulations in batches.
+- Export compact summaries.
+- Record important anomalies.
+- Avoid unnecessarily verbose logs.
+- Compare results against expected behavior.
+
+Headless Godot tests or standalone scripts may be used when appropriate.
+
+Simulation tools should be reusable rather than repeatedly recreated.
+
+Testing should be proportionate to the decision being investigated.
+
+13.3 Design Experiments
+
+Small technical experiments are permitted during wiki design when they help resolve uncertainty.
+
+These experiments do not authorize premature implementation of production gameplay systems.
+
+Experimental results should be documented and distinguished from confirmed design rules.
+
+---
+
+14. Visual Documentation
+
+Clear visual explanations should be used throughout design and development whenever they improve understanding.
+
+14.1 Network Graphs
+
+Generate network graphs for applicable systems, including:
+
+- Talent synergies.
+- Combat interactions.
+- Resource flows.
+- Damage resolution.
+- Progression dependencies.
+- Equipment relationships.
+- Enemy behaviors.
+- System architecture.
+- Development dependencies.
+
+These graphs are development and documentation aids, not requirements for player-facing interfaces.
+
+14.2 Graph Requirements
+
+Diagrams should:
+
+- Be large enough to read comfortably in chat.
+- Use legible labels.
+- Clearly distinguish node and connection types.
+- Minimize overlapping connections.
+- Organize related information into logical groups.
+- Avoid unnecessary visual complexity.
+- Split large systems into multiple diagrams when necessary.
+- Be available in high resolution.
+- Support zooming when practical.
+- Be suitable for inclusion in GitHub Wiki pages.
+
+Use SVG, Graphviz, generated images, or other suitable methods.
+
+Mermaid is optional.
+
+Accuracy, clarity, and readability take priority over visual decoration.
+
+14.3 Wiki Integration
+
+Useful diagrams should be added to relevant wiki pages with descriptive captions.
+
+Diagrams must be updated when their underlying systems change.
+
+Where possible, preserve editable diagram source files to simplify future revisions.
+
+---
+
+15. Collaborative Design Workflow
+
+15.1 Socratic Collaboration
+
+Codex should act as a collaborative game design partner.
+
+The design process should use a Socratic approach.
+
+Codex should:
+
+- Ask focused questions that expose important design choices.
+- Explain tradeoffs and consequences.
+- Offer reasoned recommendations.
+- Constructively challenge assumptions.
+- Identify conflicts with established rules.
+- Avoid reopening settled decisions without new evidence.
+- Adapt discussion depth to the complexity of the current topic.
+
+There is no fixed number of questions per response.
+
+The objective is to complete a coherent concept or wiki section, not meet a question quota.
+
+15.2 Research-Based Recommendations
+
+Substantial recommendations should be informed by relevant research where available.
+
+Useful sources include:
+
+- Developer postmortems.
+- Established game design practices.
+- Player feedback.
+- Community discussions.
+- Comparable games.
+- Official Godot documentation.
+
+Codex should distinguish:
+
+- Established evidence.
+- Community consensus.
+- Individual opinions.
+- Its own recommendations.
+- Untested assumptions.
+
+Research should be proportional to the decision and should not become unnecessary overhead.
+
+15.3 Wiki-First Design
+
+The GitHub Wiki is the authoritative source for game design.
+
+Before proposing changes, Codex should read the relevant existing pages.
+
+The workflow is:
+
+Read → Discuss → Decide → Document → Verify
+
+Complete agreed sections should be documented automatically.
+
+Unresolved mechanics should remain in discussion until ready to document, except when explicitly recorded as open questions or testing baselines.
+
+Long pages should be developed in manageable, coherent sections.
+
+15.4 Decision States
+
+Design information must be clearly classified.
+
+Status| Meaning
+Confirmed| Explicitly agreed and authoritative
+Testing Baseline| Provisional rule selected for experimentation
+Open| Requires further discussion
+Deferred| Intentionally outside current scope
+
+Recommendations must not silently become confirmed rules.
+
+---
+
+16. Wiki Organization and Maintenance
+
+16.1 Home Page
+
+The GitHub Wiki Home page serves as the central navigation hub.
+
+It should contain all available wiki page links, organized by system.
+
+Parent system pages appear first, with related subpages indented beneath them.
+
+The Home page should be concise, navigable, and regularly maintained.
+
+16.2 Living Structure
+
+The wiki hierarchy is not permanent.
+
+As the project evolves, Codex may recommend:
+
+- New pages.
+- New subpages.
+- Page restructuring.
+- Splitting long pages.
+- Merging redundant pages.
+- Renaming pages.
+- Reorganizing system categories.
+
+Changes must preserve existing design information and maintain valid navigation links.
+
+Every page should remain discoverable through Home.
+
+16.3 Initial Organization Task
+
+The first Codex task is to inspect the existing wiki and organize the Home page.
+
+Requirements:
+
+1. Discover all existing wiki pages.
+2. Identify parent systems and related subpages.
+3. Reorganize Home into a complete table of contents.
+4. Include valid links to every existing page.
+5. Indent subpages beneath their parent systems.
+6. Preserve existing content and decisions.
+7. Identify orphaned, duplicated, or poorly categorized pages.
+8. Verify all navigation links.
+9. Commit the completed organization.
+
+Do not invent empty pages merely to fill the hierarchy.
+
+This initial organization establishes the starting structure, not a permanent restriction on future changes.
+
+---
+
+17. Development Lifecycle
+
+Development proceeds through repeated three-phase milestones.
+
+17.1 Milestone Sequence
+
+The intended progression is:
+
+Prototype iterations → Alpha → Beta → Free Mode 1.0
+
+There is no predetermined number of prototype versions.
+
+Prototype versions may include 0.1, 0.2, 0.3, and additional versions as needed.
+
+Each milestone follows the same three-phase process.
+
+17.2 Phase 1 — Wiki Design
+
+Before production implementation:
+
+- Identify the milestone's required systems and features.
+- Review relevant existing wiki pages.
+- Collaboratively resolve design questions.
+- Define mechanics and dependencies.
+- Establish testing baselines where necessary.
+- Define acceptance criteria.
+- Document the completed milestone design.
+
+Small technical experiments are permitted when needed to validate design decisions.
+
+17.3 Phase 2 — Implementation
+
+Implement the approved milestone using Godot.
+
+Requirements:
+
+- Work in manageable, testable chunks.
+- Follow the documented design.
+- Favor modular, editable systems.
+- Maintain controller-first compatibility.
+- Validate each implemented component.
+- Explain how implemented systems work.
+- Avoid silently changing established mechanics.
+
+17.4 Phase 3 — Validation
+
+Evaluate the milestone against its acceptance criteria.
+
+Validation may include:
+
+- Manual gameplay testing.
+- Automated tests.
+- Headless simulations.
+- Performance profiling.
+- Controller usability.
+- Balance evaluation.
+- System interaction testing.
+
+Record findings and update the wiki when design revisions are necessary.
+
+Unresolved problems may require returning to Phase 1 before proceeding.
+
+17.5 Prototype Iterations
+
+Each prototype version should have a clearly defined purpose.
+
+Prototype iterations may focus on individual systems, integration, usability, or gameplay validation.
+
+Do not advance to Alpha until the prototype foundation is sufficiently reliable.
+
+17.6 Alpha
+
+Alpha focuses on expanding the prototype into a functionally complete Free Mode experience.
+
+The exact Alpha scope and exit criteria will be established during milestone planning.
+
+17.7 Beta
+
+Beta focuses on stabilization, balancing, performance, usability, and polish.
+
+The exact Beta scope and exit criteria will be established during milestone planning.
+
+17.8 Free Mode 1.0
+
+Version 1.0 represents the completed Free Mode game.
+
+Completion requires:
+
+- All required Free Mode systems implemented.
+- Required gameplay content complete.
+- Core systems integrated.
+- Major issues resolved.
+- Acceptable balance.
+- Acceptable performance on target hardware.
+- Functional controller support.
+- Appropriate testing and polish.
+- Documentation reflecting the final implementation.
+
+Only after Free Mode 1.0 is finished should Draft Mode development begin.
+
+---
+
+18. GitHub and Commit Discipline
+
+18.1 Commit Review
+
+Every commit should be reviewed for:
+
+- Intended changes.
+- Unintended changes.
+- Affected dependencies.
+- Consistency with established design.
+- Broken references.
+- Related documentation that requires updating.
+
+18.2 Ten-Commit Wiki Audit
+
+Every ten combined wiki and code commits, perform a comprehensive wiki consistency audit.
+
+The audit should examine:
+
+- Contradictory rules.
+- Missing dependencies.
+- Duplicate information.
+- Terminology inconsistencies.
+- Broken or missing links.
+- Outdated diagrams.
+- Undocumented implementation changes.
+- Incomplete cross-references.
+- Scope creep.
+- Milestone readiness.
+
+The commit counter must persist across Codex sessions.
+
+Audit findings should be documented and addressed before substantial new design work continues.
+
+18.3 Session Continuity
+
+Maintain a compact project status record containing:
+
+- Current milestone and phase.
+- Current wiki page or section.
+- Completed work.
+- Confirmed decisions.
+- Outstanding questions.
+- Known implementation issues.
+- Next recommended task.
+- Commit count since the last audit.
+
+Codex should consult this record and relevant wiki pages before resuming work.
+
+Avoid unnecessary repeated repository scans, redundant research, and reopening completed discussions.
+
+---
+
+19. Development Priorities
+
+The immediate priority is wiki organization and collaborative design.
+
+The first playable prototype should establish the essential classless RPG foundation.
+
+Likely prototype systems include:
+
+1. Movement and controller input.
+2. Autoattack and universal dash.
+3. Health, mana, and energy.
+4. Basic damage and defense.
+5. Leveling and ability acquisition.
+6. A representative set of active abilities.
+7. Passive talents and mechanical interactions.
+8. Controller-friendly ability access.
+9. Basic enemies and encounters.
+10. Testing, simulation, and debugging tools.
+
+The exact order and scope should be determined through milestone planning.
+
+Do not expand content substantially before the foundational systems are sufficiently reliable.
+
+---
+
+20. Open Design Questions
+
+The following remain unresolved:
+
+- Exact camera perspective.
+- Art style and rendering approach.
+- Character level cap.
+- Progression point distribution.
+- Exact ability and talent counts.
+- Damage and defensive formulas.
+- Autoattack targeting.
+- Controller ability-access interface.
+- Equipment slots and itemization.
+- Loot generation and rewards.
+- Enemy and dungeon structure.
+- Death and failure conditions.
+- Character save system.
+- Combat pause behavior.
+- Respecialization restrictions.
+- Prototype milestone scopes.
+- Alpha and Beta acceptance criteria.
+- Final Free Mode 1.0 content requirements.
+- Future Draft Mode acquisition rules.
+
+These should be resolved collaboratively, in the appropriate wiki sections, as development progresses.
+
+---
+
+21. Core Design Principles
+
+1. Build freedom first. No arbitrary class restrictions.
+2. Active gameplay matters. Players directly control their characters.
+3. No filler talents. Every selection should be meaningful.
+4. Accessible depth. Complexity comes from interactions rather than confusing interfaces.
+5. All learned abilities remain usable. Controller access must support the entire toolkit.
+6. Experimentation is encouraged. Free respecialization removes unnecessary penalties.
+7. Systems over exceptions. Reusable mechanics create emergent synergies.
+8. Content over scale. Prioritize meaningful character options over world size.
+9. Free Mode first. Draft Mode begins after Free Mode 1.0 is finished.
+10. Steam Deck first. Optimize gameplay and controls for handheld PC hardware.
+11. Modularity matters. Systems should be understandable, editable, and testable.
+12. Documentation stays authoritative. Implementation and wiki rules must remain aligned.
+13. Visualize complexity. Use clear diagrams to explain interconnected systems.
+14. Design before implementation. Each milestone follows wiki design, implementation, and validation.
+15. Small game, deep builds. Keep production scope controlled without compromising the central experience.
+
+---
+
+22. Project Summary
+
+This project is a compact, single-player, classless action RPG inspired primarily by Project Ascension.
+
+The game is developed in Godot 4 with Steam Deck and low-spec PC as the primary targets.
+
+Players begin with a basic weapon, autoattack, and universal dash. They quickly reach level 2 and select their first offensive or utility active ability. Later levels allow free selection from eligible active abilities and passive talents.
+
+Combat is deliberate and manually controlled, combining action RPG positioning with MMORPG-inspired abilities, resources, cooldowns, and defensive statistics.
+
+The classless talent system emphasizes meaningful choices, systemic synergies, minimal prerequisites, and experimentation without filler progression.
+
+The game is developed through collaborative, wiki-first design followed by modular Godot implementation and validation. Prototype iterations continue as needed before Alpha, Beta, and the completed Free Mode 1.0 release.
+
+Draft Mode is architecturally anticipated but deferred until Free Mode is finished.
+
+Defining objective: Deliver the freedom and excitement of discovering unusual character builds in a smaller, accessible, controller-first action RPG that is enjoyable to play and practical for a solo artist-developer to maintain.
