@@ -193,7 +193,11 @@ There is no small fixed limit on the number of active abilities a character may 
 
 **Every learned active ability must remain accessible during gameplay.**
 
-**Testing Baseline — typical build size:** A typical synergy-focused build should have fewer than 10 active abilities, with talent investment shared between actives and passives. Tag-based interactions should help players identify coherent combinations. This is a provisional build-design expectation, not a hard acquisition limit, an equipped-ability cap, or a restriction on using learned abilities. It does not establish a final level cap, point budget, or endless progression. The counting convention for baseline starting capabilities has not yet been agreed.
+**Confirmed counting and access rules:** The basic starting autoattack and universal dash are excluded from the talent-acquired active-ability count. Players may invest in more than 10 active abilities, subject to the normal progression and eligibility rules; all learned actives remain usable. This freedom does not imply endless progression.
+
+**Testing Baseline — typical build size:** Balance around **6–8 talent-acquired active abilities** in a typical synergy-focused build, with talent investment shared between actives and passives. This refines the earlier fewer-than-10 baseline. It is not an acquisition limit or an equipped-ability cap and does not establish a final level cap or talent-point budget.
+
+**Confirmed synergy-communication requirement:** The tag system must make relevant synergies understandable to players, including those choosing unusually active-heavy builds. Shared tags should communicate interactions; a particular tag schema or synergy-highlighting interface has not yet been approved.
 
 Controller usability must still be tested with unusually active-heavy builds; the typical-build baseline does not replace the larger-toolkit [Prototype 0.1 stress test](Prototype-0.1#ability-access-stress-test--confirmed).
 
@@ -213,6 +217,8 @@ The interface must accommodate characters with many learned abilities without be
 ### Controller Requirement
 
 Because controller gameplay is the primary target, unrestricted ability access must work effectively on Steam Deck from the first playable prototype. Controller accessibility is a core gameplay requirement, not a late-stage polish feature. The exact interface design remains open.
+
+**Testing Baseline — shortcut layout:** Two dedicated, unmodified face-button ability shortcuts plus four face-button shortcuts accessed with a modifier provide six talent-acquired ability shortcuts. Autoattack and dash are separate baseline capabilities; their bindings have not been selected. The overall balance target remains 6–8 talent-acquired actives. Trigger-based shortcuts and a corresponding balance adjustment may be explored later; they are not yet a selected binding layout. See [Prototype 0.1](Prototype-0.1#controller-shortcuts--testing-baseline).
 
 ---
 
@@ -420,6 +426,8 @@ Potential features:
 - Highlighting talents that interact with the current build.
 
 Players should be able to understand what a talent does, why it is available, and how it interacts with existing abilities.
+
+**Confirmed:** The tag system must make relevant synergies obvious enough to support informed active/passive choices. This includes players who choose more than 10 active abilities; the 6–8 active balance baseline is not a restriction. Exact tag presentation and interaction explanations still require design.
 
 **Documentation diagrams do not dictate the game's talent interface.** Network graphs may be used to explain talent interactions during development without requiring the player-facing interface to use a network graph.
 

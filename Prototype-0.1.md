@@ -38,11 +38,27 @@ Use an elevated, fixed-orientation orthographic camera for now. This replaces th
 
 Camera angle, view size, follow behavior, and aiming controls have not been agreed. Do not infer a stationary world-space camera, a specific controller mapping, or a targeting mechanic from fixed orientation.
 
-## Typical active-ability count — Testing Baseline
+## Active-ability count and synergies
 
-A typical synergy-focused build should have fewer than 10 active abilities, with investment distributed between active abilities and passives and interactions made understandable through the tag system.
+**Confirmed:** Count talent-acquired active abilities separately from the basic starting autoattack and universal dash. Those two starting capabilities are excluded from the typical active-ability metric.
 
-This is a provisional expectation for build design, not a maximum learned/equipped ability count. Every learned active remains accessible. The larger-toolkit stress test remains required, including builds beyond the typical count. No final character level cap or talent-point budget follows from this baseline; whether baseline starting capabilities count toward the metric still requires clarification.
+**Testing Baseline:** Balance around **6–8 talent-acquired active abilities** in a typical synergy-focused build, alongside meaningful passive investments. This refines the earlier fewer-than-10 expectation.
+
+**Confirmed:** Players may invest in more than 10 active abilities, subject to normal progression and eligibility rules. Every learned active remains accessible. The tag system must make relevant synergies understandable so that players can make informed choices between actives and passives.
+
+No final character level cap or talent-point budget follows from this baseline. The larger-toolkit stress test remains required; normal shortcut capacity must not become an equipped-ability cap.
+
+## Controller shortcuts — Testing Baseline
+
+| Shortcut group | Talent-acquired ability shortcuts |
+|---|---|
+| Two dedicated face buttons without a modifier | 2 |
+| Four face buttons with a modifier | 4 |
+| Initial total | 6 |
+
+Autoattack and dash are additional baseline capabilities with bindings still to be designed. Two unmodified plus four modified shortcuts provide six, rather than eight, immediate ability shortcuts. The balance range remains 6–8 actives; trigger use may expand access and lead to a balance revision later, but no trigger layout has been selected.
+
+Specific button assignments, modifier behavior, targeting, and access to learned abilities beyond these shortcuts remain unresolved. The six-shortcut direction does not authorize restricting learned abilities to six equipped slots. Complete these details and usability criteria before implementation.
 
 ## Deferred from this milestone
 
