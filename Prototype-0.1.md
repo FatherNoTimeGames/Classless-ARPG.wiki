@@ -58,7 +58,7 @@ No final character level cap or talent-point budget follows from this baseline. 
 
 Autoattack and dash are additional baseline capabilities with bindings still to be designed. Two unmodified plus four modified shortcuts provide six, rather than eight, immediate ability shortcuts. The balance range remains 6–8 actives; trigger use may expand access and lead to a balance revision later, but no trigger layout has been selected.
 
-Specific button assignments, modifier behavior, enemy/ground targeting, and access to learned abilities beyond these shortcuts remain unresolved. The six-shortcut direction does not authorize restricting learned abilities to six equipped slots. Complete these details and usability criteria before implementation.
+Specific button assignments, modifier behavior, detailed enemy-assistance rules, ground targeting, and access to learned abilities beyond these shortcuts remain unresolved. The six-shortcut direction does not authorize restricting learned abilities to six equipped slots. Complete these details and usability criteria before implementation.
 
 ## Directional aiming — Testing Baseline
 
@@ -70,7 +70,7 @@ Direction selection follows this priority:
 
 Right-stick direction is the default manual aim input. **Confirmed:** Remapping must preserve independent, simultaneous movement and directional aim, including strafing. This behavior belongs to the input actions, not to a hardcoded physical stick/button combination. Exact bindings and deadzones remain to be designed.
 
-Enemy-selection assistance, sticky targeting, autoattack activation, dash direction, and ground-target placement are not settled by this directional baseline.
+Enemy-selection assistance uses the separate testing baseline below. Persistent target retention/stickiness, autoattack activation, dash direction, and ground-target placement are not settled by the directional-input baseline.
 
 ### Required behavior checks
 
@@ -87,6 +87,26 @@ These checks describe the agreed design; they have not been executed in a game i
 ![Directional aiming priority and strafing](diagrams/directional-aiming.svg)
 
 *Purple shows held manual aim; blue shows movement-facing fallback; grey shows retained facing when both inputs are inactive. Held aim has priority over movement, including after remapping. This diagram describes direction selection only, not hit detection or enemy selection. [Zoomable SVG](diagrams/directional-aiming.svg) · [Editable Graphviz source](diagrams/directional-aiming.dot).*
+
+## Directional target assistance — Testing Baseline
+
+Test gentle target assistance toward an **eligible enemy closest to the intended aim direction, within the ability's range**. Favor directional alignment rather than simply selecting whichever enemy is nearest to the character.
+
+The intended direction comes from the existing directional-input priority: held manual aim, otherwise movement-facing aim, otherwise retained facing. This assistance is not tab targeting or an agreement to persistent enemy lock-on.
+
+The baseline establishes selection intent, not guaranteed hits or a complete targeting algorithm. Assistance strength, angular limits, detailed eligibility/obstruction rules, tie-breaking, target retention/switching, applicability to individual ability types, and behavior with no eligible target remain Open. No numeric parameters have been agreed.
+
+### Required behavior checks
+
+These are future validation expectations, not executed gameplay tests:
+
+- A candidate must be eligible for the ability and within its range.
+- A nearer enemy should not be preferred solely for proximity over a better-aligned eligible candidate.
+- Assistance uses the direction produced by the agreed aim/movement priority, including after remapping.
+
+![Directional target-assistance baseline](diagrams/target-assistance.svg)
+
+*Solid arrows show the agreed inputs and selection preference. The amber note identifies details still requiring design; it does not specify fallback or lock-on behavior. [Zoomable SVG](diagrams/target-assistance.svg) · [Editable Graphviz source](diagrams/target-assistance.dot).*
 
 ## Utility and buff exploration
 

@@ -49,9 +49,9 @@
 <!-- result -->
 <g id="node6" class="node">
 <title>result</title>
-<path fill="#dcfce7" stroke="#334155" stroke-width="2" d="M635,-66C635,-66 103,-66 103,-66 97,-66 91,-60 91,-54 91,-54 91,-12 91,-12 91,-6 97,0 103,0 103,0 635,0 635,0 641,0 647,-6 647,-12 647,-12 647,-54 647,-54 647,-60 641,-66 635,-66"/>
+<path fill="#dcfce7" stroke="#334155" stroke-width="2" d="M600.5,-66C600.5,-66 137.5,-66 137.5,-66 131.5,-66 125.5,-60 125.5,-54 125.5,-54 125.5,-12 125.5,-12 125.5,-6 131.5,0 137.5,0 137.5,0 600.5,0 600.5,0 606.5,0 612.5,-6 612.5,-12 612.5,-12 612.5,-54 612.5,-54 612.5,-60 606.5,-66 600.5,-66"/>
 <text text-anchor="middle" x="369" y="-39" font-family="DejaVu Sans" font-size="20.00">Resolved attack direction</text>
-<text text-anchor="middle" x="369" y="-17" font-family="DejaVu Sans" font-size="20.00">Enemy selection remains a separate design question</text>
+<text text-anchor="middle" x="369" y="-17" font-family="DejaVu Sans" font-size="20.00">Feeds the separate target&#45;assistance baseline</text>
 </g>
 <!-- manual&#45;&gt;result -->
 <g id="edge5" class="edge">

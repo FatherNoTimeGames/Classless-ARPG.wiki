@@ -20,6 +20,7 @@ The wiki is the authoritative design reference. Start with the [Game Design Over
   - [Universal dash](Game-Design-Overview#43-universal-dash)
   - [Dodge, parry, and block](Game-Design-Overview#44-dodge-parry-and-block)
   - [Ability access](Game-Design-Overview#45-ability-access)
+    - [Directional target assistance](Prototype-0.1#directional-target-assistance--testing-baseline)
 - [Resource system](Game-Design-Overview#5-resource-system)
   - [Early healing](Game-Design-Overview#51-early-healing)
 - [Character progression](Game-Design-Overview#6-character-progression)

@@ -7,7 +7,7 @@ digraph Aiming {
  movement [shape=diamond, style=filled, label="Movement\ninput active?", fillcolor="#dbeafe"];
  facing [label="Use movement direction\nRestores movement-facing attacks", fillcolor="#dbeafe"];
  retained [label="Retain last facing\nBoth inputs inactive", fillcolor="#e2e8f0"];
- result [label="Resolved attack direction\nEnemy selection remains a separate design question", fillcolor="#dcfce7"];
+ result [label="Resolved attack direction\nFeeds the separate target-assistance baseline", fillcolor="#dcfce7"];
  aim -> manual [label="yes", color="#7c3aed"];
  aim -> movement [label="no / aim released", color="#2563eb"];
  movement -> facing [label="yes", color="#2563eb"];
