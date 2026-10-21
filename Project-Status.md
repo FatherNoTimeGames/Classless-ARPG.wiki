@@ -1,8 +1,8 @@
 # Project Status
 
 - **Milestone:** Prototype 0.1; purpose and initial scope agreed.
-- **Phase:** Wiki Design / shared projectile properties and modifier directions.
-- **Current page/section:** [Prototype 0.1](Prototype-0.1); all projectiles share steering/contact-radius properties, homing uses the high end of both, piercing permits one hit per enemy per projectile, and chaining supports projectile-on-hit and target-required forms. Tuning, chain-hop rules, and modifier composition remain Open.
+- **Phase:** Wiki Design / chain-selection baseline and prototype-readiness review.
+- **Current page/section:** [Prototype 0.1](Prototype-0.1); chain selection now has a Testing Baseline: nearest eligible new enemy within configurable radius of last hit, stop at no candidate or hop limit. No revisits. Numeric values, detailed validation, and piercing/chaining identity/composition remain Open.
 - **Completed:** Organized Home and originally preserved its design document verbatim as [Game Design Overview](Game-Design-Overview); subsequent agreed design updates are recorded in Git. Completed [Wiki Audit 001](Wiki-Audit-001) across every current page, diagram/source, and both project histories. The code repository remains empty.
 - **Confirmed decisions:** Existing design remains authoritative, with agreed revisions recorded below. Level 1 starts with weapon, autoattack, and dash; level 2 first selection is an eligible non-healing active; level 3 onward uses a unified active/passive pool. Free respecialization and controller access to every learned active ability remain requirements. Draft Mode implementation is deferred until Free Mode 1.0 is complete.
 - **New confirmed decisions:** Integrated arena loop to test classless build diversity on a controller; separate ability-access stress test; intended low-poly 3D presentation with pixel textures and an elevated camera. Early 2D is only conditionally permitted if transition is easy; no prototype implementation path is selected. Equipment progression, loot generation, and dungeon structure wait for later prototypes.
@@ -10,7 +10,7 @@
 - **New confirmed casting rule:** Without an eligible target, otherwise usable directional attacks execute along aim and can miss; target-required abilities play their cast animation and spend resources but produce no ability effects. No-target casts consume normal cooldowns. Pre-cast assisted-target indication and distinct no-effect feedback are required; exact presentation and commitment timing remain Open.
 - **Open:** [Existing design questions](Game-Design-Overview#20-open-design-questions), including detailed Prototype 0.1 mechanics and acceptance criteria. Purpose/scope approval does not authorize unspecified mechanics.
 - **Blockers / implementation issues:** No game implementation exists in the selected code repository. Prototype design must be completed before production implementation.
-- **Next task:** Resolve chain-hop targeting/validation, repeat targets, hop limits, and piercing/chaining composition. Shared steering/contact-radius properties and high-end homing values are agreed directions; numerical tuning remains Open. Then complete validity/assistance, ground targeting, casting commitment timing, feedback presentation, bindings/overflow access, camera framing/follow, and milestone acceptance criteria. Normal costs and ordinary projectile defaults remain agreed. Utility/buff purchases remain Open exploration. Implementation remains gated by incomplete milestone design.
+- **Next task:** Review the minimum design needed to finish Prototype 0.1 rather than expanding modifier edge cases. Outstanding areas: movement/dash/autoattack and casting/resource rules; ground targeting and access to all learned abilities; representative active/passive roster, tag interactions, enemies, progression/respec behavior; and measurable acceptance criteria. No scope reduction or implementation authorization has been agreed. Utility/buff exploration and modifier details remain recorded. Implementation is gated by incomplete milestone design.
 
 ## Organization findings
 
@@ -22,8 +22,8 @@
 
 ## Persistent audit counter
 
-- **Combined commits through this update: 17** (seventeen wiki commits including this update; no code commits exist at inspection).
+- **Combined commits through this update: 18** (eighteen wiki commits including this update; no code commits exist at inspection).
 - **Last comprehensive audit:** [Wiki Audit 001](Wiki-Audit-001), covering combined commits 1–10 and all current wiki content.
-- **Commits since last audit: 7.**
-- **Next comprehensive audit:** Combined commit 20, after three further wiki/code commits. Count status-only and audit-only commits too.
-- **Resume procedure:** Read this status, the latest audit, relevant wiki pages, and repository instructions. Compare both Git histories against the update identified by “Define shared projectile properties and confirmed modifier behaviors” to count intervening commits. Review changes and affected documentation before committing.
+- **Commits since last audit: 8.**
+- **Next comprehensive audit:** Combined commit 20, after two further wiki/code commits. Count status-only and audit-only commits too.
+- **Resume procedure:** Read this status, the latest audit, relevant wiki pages, and repository instructions. Compare both Git histories against the update identified by “Record chain selection baseline and prototype readiness status” to count intervening commits. Review changes and affected documentation before committing.

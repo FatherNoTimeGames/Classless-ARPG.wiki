@@ -196,8 +196,18 @@ Explicit ability properties/modifiers can alter ordinary defaults. The following
 | Shared projectile properties | Every projectile has steering strength and contact radius. Ordinary projectiles use baseline values. | Numeric values, supported ranges, and contact-resolution details. |
 | Homing | Use the high end of both shared properties: steering strength and contact radius. This refines the earlier steering-only testing direction. | Exact high-end settings and tuning; no unconditional hit or obstacle bypass has been approved. |
 | Piercing | Survive an enemy hit, apply its hit, and continue; hit each enemy at most once per projectile. The projectile may hit multiple different enemies. | Penetration limits/lifetime, repeat-hit identity across chained segments, and interaction order with homing/chaining. Blocking terrain remains blocking. |
-| Projectile chaining | Chaining can be a modifier on a projectile and triggers on hit. Traveling projectile behavior retains the projectile rules. | Hop targeting/validation, traversal details, hop limits, repeat targets, and interaction with piercing. |
-| Target-required chaining | Support a target-required form such as chain lightning, using the shared specific-target spell rules. | Subsequent hop targeting/validation, timing, obstruction/interception rules for targeted jumps, hop limits, and cost policy. |
+| Projectile chaining | Chaining can be a modifier on a projectile and triggers on hit. Traveling projectile behavior retains the projectile rules. | Detailed hop validation/traversal, numeric bounce radius/hop limit, and interaction with piercing; selection follows the testing baseline below. |
+| Target-required chaining | Support a target-required form such as chain lightning, using the shared specific-target spell rules. | Detailed hop validation, timing, obstruction/interception rules, numeric bounce radius/hop limit, and cost policy; selection follows the testing baseline below. |
+
+### Chain target selection — Testing Baseline
+
+For both projectile chaining and target-required chaining:
+
+1. Search within a configurable bounce radius measured from the last enemy hit.
+2. Choose the nearest eligible enemy not already hit by that chain.
+3. End the chain if no eligible new enemy is available or its configured hop limit is reached.
+
+The baseline visits new enemies rather than bouncing back to previous recipients (for example, A → B → A). Exact bounce radius, hop count, tie-breaking, detailed eligibility/validation, and shared hit-history rules for piercing/chaining combinations remain Open. This selection baseline does not add a resource cost or cooldown to each hop.
 
 The per-projectile piercing rule means **one hit per enemy for each projectile**, not one enemy total. How a chain segment shares projectile identity or hit history is not yet decided.
 
